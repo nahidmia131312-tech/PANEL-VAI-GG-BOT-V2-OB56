@@ -1,17 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!--
-  ==============================================================================
-   PANEL VAI GLORY BOT V2 PRO 👑 — Aurora Cyber Web Interface
-   Developer & Owner: Abir (Dev Abir)
-
-   [WARNING / সতর্কবার্তা]
-   This interface and codebase belong exclusively to Abir (Dev Abir).
-   Stealing, copying, or running this under another credit/name is strictly
-   prohibited. Strict action will be taken against violators.
-  ==============================================================================
--->
+<!-- PANEL VAI GLORY BOT V2 PRO — Web Interface -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="icon" href="https://www.image2url.com/r2/default/images/1797605912301-e9993111-edec-4ceb-a17a-f6c33967c19a.jpg">
@@ -36,8 +26,8 @@ body::after{width:460px;height:460px;bottom:-120px;right:-100px;background:radia
 /* Keyframes */
 @keyframes auroraFloat{0%{transform:translate(0,0) scale(1)}100%{transform:translate(45px,35px) scale(1.14)}}
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes abirIn{from{opacity:0;transform:translateX(28px) scale(.96)}to{opacity:1;transform:none}}
-@keyframes abirSpin{to{transform:rotate(360deg)}}
+@keyframes pvIn{from{opacity:0;transform:translateX(28px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes pvSpin{to{transform:rotate(360deg)}}
 @keyframes dashFlow{to{stroke-dashoffset:-220}}
 @keyframes textShimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes pulseBeacon{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
@@ -46,7 +36,7 @@ body::after{width:460px;height:460px;bottom:-120px;right:-100px;background:radia
 
 /* Animated Orbiting Logo Frames */
 .logo-orbit{position:relative;padding:2.5px;border-radius:15px;background:conic-gradient(from 0deg,#fbbf24,#f97316,#e11d48,#fde68a,#fbbf24);box-shadow:0 0 22px rgba(251,191,36,.28);flex-shrink:0;animation:floatLogo 3.6s ease-in-out infinite}
-.logo-orbit::before{content:"";position:absolute;inset:-4px;border-radius:18px;background:conic-gradient(from 0deg,rgba(251,191,36,.5),rgba(225,29,72,.5),rgba(253,230,138,.5),rgba(251,191,36,.5));filter:blur(9px);z-index:-1;animation:abirSpin 5.5s linear infinite}
+.logo-orbit::before{content:"";position:absolute;inset:-4px;border-radius:18px;background:conic-gradient(from 0deg,rgba(251,191,36,.5),rgba(225,29,72,.5),rgba(253,230,138,.5),rgba(251,191,36,.5));filter:blur(9px);z-index:-1;animation:pvSpin 5.5s linear infinite}
 .logo-inner{width:100%;height:100%;border-radius:12px;overflow:hidden;background:#14080d;display:grid;place-items:center;position:relative}
 .logo-inner img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:2}
 .logo-fallback{position:absolute;inset:0;display:none;place-items:center;font-family:Orbitron,sans-serif;font-weight:900;font-size:15px;background:linear-gradient(135deg,#220c16,#261610);color:var(--cyan);z-index:1}
@@ -59,7 +49,7 @@ body::after{width:460px;height:460px;bottom:-120px;right:-100px;background:radia
 
 /* Toast */
 .toast-wrap{position:fixed;top:14px;right:14px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
-.toast{padding:11px 15px;border-radius:12px;background:rgba(25,10,16,.95);border:1px solid rgba(251,146,60,.32);color:#fff7e0;font-size:12px;font-weight:700;min-width:210px;box-shadow:0 16px 38px rgba(0,0,0,.55);backdrop-filter:blur(14px);animation:abirIn .25s ease;pointer-events:auto}
+.toast{padding:11px 15px;border-radius:12px;background:rgba(25,10,16,.95);border:1px solid rgba(251,146,60,.32);color:#fff7e0;font-size:12px;font-weight:700;min-width:210px;box-shadow:0 16px 38px rgba(0,0,0,.55);backdrop-filter:blur(14px);animation:pvIn .25s ease;pointer-events:auto}
 .toast.success{border-color:rgba(52,211,153,.5);color:#6ee7b7}.toast.error{border-color:rgba(251,113,133,.5);color:#fda4af}.toast.info{border-color:rgba(251,191,36,.5);color:#fcd34d}
 
 /* Login Corner Switcher */
@@ -139,7 +129,7 @@ body::after{width:460px;height:460px;bottom:-120px;right:-100px;background:radia
 .lf-cost{font:800 11px JetBrains Mono,monospace;color:#fcd34d;padding:3px 9px;border-radius:6px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.28)}
 .launch-btn{width:100%;height:45px;border-radius:11px;border:0;cursor:pointer;background:var(--grad);color:#fff;font-size:12.5px;font-weight:850;letter-spacing:.7px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden}
 .launch-btn.insufficient{background:rgba(29,15,23,.8);color:var(--muted);border:1px solid var(--line)}
-.launch-btn .fa-spinner{animation:abirSpin .8s linear infinite}
+.launch-btn .fa-spinner{animation:pvSpin .8s linear infinite}
 .groups-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .gh-l{display:flex;align-items:center;gap:10px}.gh-badge{padding:3px 9px;border-radius:6px;font-size:10px;font-weight:800;color:#fcd34d;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.25)}
 .gh-r{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:10.5px}.gh-r .ref{display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:9px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.28);color:#fef3c7;font-weight:700;cursor:pointer}
@@ -217,10 +207,10 @@ button.gc-pill-btn.del-ic{padding:0;width:36px;color:#fda4af;border-color:rgba(2
 .msg{margin-top:12px;padding:11px 13px;border-radius:10px;font-size:12px;font-weight:700;display:none}.msg.ok{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);color:#6ee7b7;display:block}.msg.err{background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.35);color:#fda4af;display:block}
 
 /* Modals */
-.modal-bg,.notice-modal-bg,.abir-pop-bg{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,3,5,.84);backdrop-filter:blur(12px);overflow-y:auto}
-.notice-modal-bg{z-index:8000}.abir-pop-bg{z-index:9500}
-.modal-bg.active,.notice-modal-bg.active,.abir-pop-bg.active{display:flex}
-.modal,.notice-modal,.abir-pop-card{width:100%;max-width:455px;padding:22px;border-radius:20px;background:var(--card);border:1px solid rgba(251,191,36,.3);box-shadow:0 30px 80px rgba(0,0,0,.92);max-height:calc(100vh - 40px);overflow-y:auto;position:relative;animation:viewIn .22s ease}
+.modal-bg,.notice-modal-bg,.pv-pop-bg{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,3,5,.84);backdrop-filter:blur(12px);overflow-y:auto}
+.notice-modal-bg{z-index:8000}.pv-pop-bg{z-index:9500}
+.modal-bg.active,.notice-modal-bg.active,.pv-pop-bg.active{display:flex}
+.modal,.notice-modal,.pv-pop-card{width:100%;max-width:455px;padding:22px;border-radius:20px;background:var(--card);border:1px solid rgba(251,191,36,.3);box-shadow:0 30px 80px rgba(0,0,0,.92);max-height:calc(100vh - 40px);overflow-y:auto;position:relative;animation:viewIn .22s ease}
 .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.modal-head h3{font-size:15px;font-weight:900;display:flex;align-items:center;gap:8px}.modal-head h3 i{color:var(--cyan)}
 .modal-close,.notice-x{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#190a10;color:var(--dim);cursor:pointer}.notice-x{position:absolute;top:14px;right:14px;border-radius:50%}
 .profile-row{padding:11px 13px;border-radius:14px;background:rgba(14,5,8,.65);border:1px solid var(--line);margin-bottom:10px}
@@ -243,13 +233,13 @@ button.dtl-btn{height:29px;padding:0 10px;border-radius:8px;font-size:10.5px;fon
 button.dtl-btn.accent{background:rgba(251,191,36,.14);color:var(--cyan)}
 .notice-check{width:54px;height:54px;border-radius:50%;background:rgba(251,191,36,.12);border:2px solid var(--cyan);color:var(--cyan);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:20px}
 .notice-title{font-size:17px;font-weight:900;text-align:center;margin-bottom:10px}.notice-msg{font-size:12.5px;color:#d6d3d1;text-align:center;line-height:1.6;margin-bottom:18px}
-.abir-pop-card{max-width:390px}.abir-pop-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.abir-pop-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(251,191,36,.14);color:var(--cyan)}.abir-pop-ic.danger{background:rgba(251,113,133,.14);color:var(--red)}
-.abir-pop-ey{font-size:9.5px;font-weight:700;text-transform:uppercase;color:var(--muted)}.abir-pop-tt{font-size:15.5px;font-weight:800;margin-top:2px}
-.abir-pop-meta{display:none;margin-bottom:10px;padding:6px 10px;border-radius:9px;background:rgba(14,5,8,.65);font:600 10.5px JetBrains Mono,monospace;color:#d6d3d1}.abir-pop-meta.show{display:flex;justify-content:space-between}
-.abir-pop-msg{font-size:12.5px;line-height:1.5;color:var(--dim);margin-bottom:16px}.abir-pop-acts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-button.abir-pop-btn{height:38px;border-radius:10px;font-size:12px;font-weight:750;cursor:pointer;border:0}
-button.abir-pop-btn.cancel{background:rgba(255,255,255,.08);color:#e7e5e4}button.abir-pop-btn.ok{background:var(--grad);color:#fff}button.abir-pop-btn.ok.danger{background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff}
+.pv-pop-card{max-width:390px}.pv-pop-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.pv-pop-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(251,191,36,.14);color:var(--cyan)}.pv-pop-ic.danger{background:rgba(251,113,133,.14);color:var(--red)}
+.pv-pop-ey{font-size:9.5px;font-weight:700;text-transform:uppercase;color:var(--muted)}.pv-pop-tt{font-size:15.5px;font-weight:800;margin-top:2px}
+.pv-pop-meta{display:none;margin-bottom:10px;padding:6px 10px;border-radius:9px;background:rgba(14,5,8,.65);font:600 10.5px JetBrains Mono,monospace;color:#d6d3d1}.pv-pop-meta.show{display:flex;justify-content:space-between}
+.pv-pop-msg{font-size:12.5px;line-height:1.5;color:var(--dim);margin-bottom:16px}.pv-pop-acts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button.pv-pop-btn{height:38px;border-radius:10px;font-size:12px;font-weight:750;cursor:pointer;border:0}
+button.pv-pop-btn.cancel{background:rgba(255,255,255,.08);color:#e7e5e4}button.pv-pop-btn.ok{background:var(--grad);color:#fff}button.pv-pop-btn.ok.danger{background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff}
 .premium-load{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:22px;background:rgba(10,3,5,.82);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:.25s}
 .premium-load.active{opacity:1;visibility:visible}.launch-modal-box{width:min(410px,100%);padding:22px;border-radius:20px;background:var(--card);border:1px solid rgba(251,191,36,.35)}
 .lm-head{display:flex;justify-content:space-between;margin-bottom:12px}.lm-hl{display:flex;align-items:center;gap:11px}.lm-ic{width:38px;height:38px;border-radius:10px;background:rgba(251,191,36,.14);color:var(--cyan);display:grid;place-items:center}
@@ -259,11 +249,11 @@ button.abir-pop-btn.cancel{background:rgba(255,255,255,.08);color:#e7e5e4}button
 .lm-steps-box{border-radius:12px;background:rgba(14,5,8,.7);border:1px solid var(--line);padding:14px;margin-bottom:12px}.lm-3steps{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:14px}
 .lm-st{display:flex;flex-direction:column;align-items:center;gap:5px}.lm-st-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);background:#190a10;color:var(--muted);position:relative}
 .lm-st.done .lm-st-ic{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.45);color:var(--mint)}.lm-st.active .lm-st-ic{border-color:var(--cyan);color:var(--cyan)}
-.lm-st.active .lm-st-ic:after{content:"";position:absolute;inset:-4px;border-radius:12px;border:2px solid transparent;border-top-color:var(--cyan);animation:abirSpin 1s linear infinite}
+.lm-st.active .lm-st-ic:after{content:"";position:absolute;inset:-4px;border-radius:12px;border:2px solid transparent;border-top-color:var(--cyan);animation:pvSpin 1s linear infinite}
 .lm-st b{font-size:10px;color:var(--muted)}.lm-st.done b,.lm-st.active b{color:#fff}.lm-line{height:1px;flex:1;background:var(--line)}.lm-line.done{background:rgba(52,211,153,.55)}
 .lm-gen-title{font-size:11.5px;font-weight:800;margin-bottom:8px}.lm-gen-grid{display:flex;justify-content:space-between;margin-bottom:8px}.lm-gen-grid .lbl{font-size:9.5px;color:var(--muted)}.lm-gen-grid .num{font:900 18px JetBrains Mono,monospace}
 .lm-bar{height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:10px}.lm-bar i{display:block;height:100%;width:12%;background:linear-gradient(90deg,var(--cyan),var(--indigo),var(--violet));transition:width .4s}
-.lm-live-line{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--dim)}.lm-spin-sm{width:13px;height:13px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--cyan);animation:abirSpin .8s linear infinite}
+.lm-live-line{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--dim)}.lm-spin-sm{width:13px;height:13px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--cyan);animation:pvSpin .8s linear infinite}
 .lm-foot-btn{width:100%;padding:12px;border-radius:11px;background:var(--grad);color:#fff;font-weight:850;font-size:12.5px;border:0}
 
 /* 3. INDEXER */
@@ -374,7 +364,7 @@ html{background:#0b0509}
 body{background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.6) 0 2px,rgba(255,225,170,.06) 2.6px,transparent 3.4px) 0 0/24px 24px,linear-gradient(155deg,#150a0e,#1e0f14 50%,#0e0709)!important;background-attachment:fixed!important}
 
 /* raised (embossed) surfaces */
-#view-login .card,#view-dashboard .card:not(.guild-card),.guild-card,.panel,#view-indexer .stat,#view-admin .card,.stat-box,.modal,.notice-modal,.abir-pop-card,.launch-modal-box,.clan-hero,.clan-map-wrap,.glory-chart-card,.gi-card,.account,.buy-banner,.tx-row,.profile-row,#view-indexer .dialog,.login-card,.dev-footer,.avatar-menu,.map-grp-node,#view-admin .row,.toast{box-shadow:var(--raise)!important;border-color:rgba(255,200,120,.16)!important}
+#view-login .card,#view-dashboard .card:not(.guild-card),.guild-card,.panel,#view-indexer .stat,#view-admin .card,.stat-box,.modal,.notice-modal,.pv-pop-card,.launch-modal-box,.clan-hero,.clan-map-wrap,.glory-chart-card,.gi-card,.account,.buy-banner,.tx-row,.profile-row,#view-indexer .dialog,.login-card,.dev-footer,.avatar-menu,.map-grp-node,#view-admin .row,.toast{box-shadow:var(--raise)!important;border-color:rgba(255,200,120,.16)!important}
 .topbar,.admin-nav{box-shadow:inset 0 1.5px 0 rgba(255,232,180,.15),inset 0 -4px 8px rgba(0,0,0,.45),0 12px 26px rgba(0,0,0,.65)!important}
 #view-dashboard .nav{box-shadow:inset 0 1.5px 0 rgba(255,232,180,.15),inset 0 -4px 8px rgba(0,0,0,.45),0 -10px 26px rgba(0,0,0,.65)!important}
 .guild-card:hover,.map-grp-node:hover,#view-indexer .stat:hover{box-shadow:var(--raise),0 0 26px rgba(251,191,36,.16)!important}
@@ -391,12 +381,12 @@ body{background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.6) 0 2px,rgba(255,
 .gc-thin-bar,.bar,.gcc-bar-track,.cbar-track,.lm-bar{box-shadow:inset 0 3px 5px rgba(0,0,0,.9),0 1px 0 rgba(255,225,170,.1)!important}
 .gc-thin-bar{height:6px}
 .gcc-bar-fill,.cbar-fill,.bar span,.gc-thin-bar i,.lm-bar i{box-shadow:inset 0 2px 1px rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.35)}
-.card-ic,.bb-ic,.tx-ic,.lm-ic,.abir-pop-ic,.launch-step span,.lm-st-ic{box-shadow:inset 0 3px 7px rgba(0,0,0,.85),0 1px 0 rgba(255,225,170,.12)!important}
+.card-ic,.bb-ic,.tx-ic,.lm-ic,.pv-pop-ic,.launch-step span,.lm-st-ic{box-shadow:inset 0 3px 7px rgba(0,0,0,.85),0 1px 0 rgba(255,225,170,.12)!important}
 
 /* 3D keys (buttons) */
-.btn,.tb-nav-chip,.corner-btn,button.gc-pill-btn,.sq-chip,.sq-mini-btn,.ftab,button.adm-sm,button.adm-chip-btn,button.dtl-bar-btn,button.dtl-btn,.ch-sync-btn,.squad-copy,.gh-r .ref,button.abir-pop-btn,.modal-close,.notice-x,.lm-x,.password-toggle,.lg-back-btn,.tb-avatar,#adm-pop-no{box-shadow:var(--key)!important}
-.btn.primary,.btn-gold,.btn-violet,#lg-submit-btn,.launch-btn:not(.insufficient),.lg-btn,.notice-btn,.squad-download-btn,.lm-foot-btn,#view-login .tab.active,.sq-chip.active,button.adm-chip-btn.active,button.abir-pop-btn.ok,#adm-pop-yes{box-shadow:var(--keyg)!important}
-.btn:active,.tb-nav-chip:active,.corner-btn:active,button.gc-pill-btn:active,.sq-chip:active,.sq-mini-btn:active,.ftab:active,button.adm-sm:active,button.adm-chip-btn:active,button.dtl-bar-btn:active,button.dtl-btn:active,.ch-sync-btn:active,.squad-copy:active,.gh-r .ref:active,button.abir-pop-btn:active,.btn.primary:active,.btn-gold:active,.btn-violet:active,#lg-submit-btn:active,.launch-btn:active,.lg-btn:active,.notice-btn:active,.squad-download-btn:active,#adm-pop-yes:active,#adm-pop-no:active{transform:translateY(4px)!important;box-shadow:var(--keyp)!important}
+.btn,.tb-nav-chip,.corner-btn,button.gc-pill-btn,.sq-chip,.sq-mini-btn,.ftab,button.adm-sm,button.adm-chip-btn,button.dtl-bar-btn,button.dtl-btn,.ch-sync-btn,.squad-copy,.gh-r .ref,button.pv-pop-btn,.modal-close,.notice-x,.lm-x,.password-toggle,.lg-back-btn,.tb-avatar,#adm-pop-no{box-shadow:var(--key)!important}
+.btn.primary,.btn-gold,.btn-violet,#lg-submit-btn,.launch-btn:not(.insufficient),.lg-btn,.notice-btn,.squad-download-btn,.lm-foot-btn,#view-login .tab.active,.sq-chip.active,button.adm-chip-btn.active,button.pv-pop-btn.ok,#adm-pop-yes{box-shadow:var(--keyg)!important}
+.btn:active,.tb-nav-chip:active,.corner-btn:active,button.gc-pill-btn:active,.sq-chip:active,.sq-mini-btn:active,.ftab:active,button.adm-sm:active,button.adm-chip-btn:active,button.dtl-bar-btn:active,button.dtl-btn:active,.ch-sync-btn:active,.squad-copy:active,.gh-r .ref:active,button.pv-pop-btn:active,.btn.primary:active,.btn-gold:active,.btn-violet:active,#lg-submit-btn:active,.launch-btn:active,.lg-btn:active,.notice-btn:active,.squad-download-btn:active,#adm-pop-yes:active,#adm-pop-no:active{transform:translateY(4px)!important;box-shadow:var(--keyp)!important}
 .tb-avatar{box-shadow:var(--keyg)!important}
 .ftab.active,.sq-chip.active{box-shadow:var(--keyg)!important}
 
@@ -419,7 +409,7 @@ body{background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.6) 0 2px,rgba(255,
 .gate-input{width:100%;min-height:44px;padding:9px 14px;border-radius:10px;background:rgba(12,6,9,.85);border:1px solid var(--line);color:#fff8ec;font-size:14px;outline:none;box-shadow:var(--hole)!important;margin-bottom:4px}
 .gate-input:focus{border-color:var(--cyan)}
 #idx-gate-err{margin:4px 0 12px}
-button.abir-pop-btn.ok{box-shadow:var(--keyg)!important}
+button.pv-pop-btn.ok{box-shadow:var(--keyg)!important}
 
 /* ===== lock screen ===== */
 #lock-screen{z-index:9800;background:rgba(10,4,7,.97)}
@@ -428,6 +418,9 @@ button.abir-pop-btn.ok{box-shadow:var(--keyg)!important}
 #lk-msg{white-space:pre-line}
 .lock-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .lock-btns .btn{justify-content:center}
+.cp-field{margin-bottom:10px}.cp-field label{display:block;font-size:10px;letter-spacing:.7px;color:var(--dim);font-weight:800;text-transform:uppercase;margin-bottom:6px}
+.cp-note{font-size:11px;color:var(--dim);margin:2px 0 6px}
+#cp-new-err{min-height:16px;text-align:center;margin:4px 0 10px;color:#fda4af;font-size:12px;font-weight:700}
 </style>
 </head>
 <body>
@@ -441,7 +434,7 @@ button.abir-pop-btn.ok{box-shadow:var(--keyg)!important}
     <div class="card">
         <div class="logo-row">
             <div class="logo-orbit logo-box"><div class="logo-inner"><img src="https://www.image2url.com/r2/default/images/1797605912301-e9993111-edec-4ceb-a17a-f6c33967c19a.jpg" alt="Logo" referrerpolicy="no-referrer" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='grid'"><span class="logo-fallback">PV</span></div></div>
-            <div><div class="brand-name shimmer-brand">PANEL VAI GLORY BOT V2 PRO <span class="crown">👑</span></div><div class="brand-sub"><span class="dot"></span>Developed by Dev Abir (Abir)</div></div>
+            <div><div class="brand-name shimmer-brand">PANEL VAI GLORY BOT V2 PRO <span class="crown">👑</span></div><div class="brand-sub"><span class="dot"></span>Powered by PANEL VAI</div></div>
         </div>
         <div id="gate-box">
             <div class="gate-title"><i class="fa-solid fa-lock"></i> PANEL VAI LOGIN SYSTEM</div>
@@ -465,8 +458,7 @@ button.abir-pop-btn.ok{box-shadow:var(--keyg)!important}
             <button class="btn shine-btn" type="submit" id="lg-submit-btn"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
         </form>
         </div>
-        <div class="foot">© Dev Abir • PANEL VAI GLORY BOT V2 PRO 👑</div>
-        <div class="warn-strip"><i class="fa-solid fa-triangle-exclamation"></i> WARNING: Exclusive property of Abir (Dev Abir). Stealing or rebranding under another credit is strictly prohibited — strict action will be taken.</div>
+        <div class="foot">© PANEL VAI • PANEL VAI GLORY BOT V2 PRO 👑</div>
     </div>
 </section>
 
@@ -476,7 +468,7 @@ button.abir-pop-btn.ok{box-shadow:var(--keyg)!important}
         <div class="tb-left">
             <div class="logo-orbit tb-logo"><div class="logo-inner"><img src="https://www.image2url.com/r2/default/images/1797605912301-e9993111-edec-4ceb-a17a-f6c33967c19a.jpg" alt="Logo" referrerpolicy="no-referrer" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='grid'"><span class="logo-fallback">PV</span></div></div>
             <div class="tb-brand shimmer-brand">PANEL VAI GLORY BOT V2 PRO <span class="crown">👑</span></div>
-            <div class="pro-badge"><i class="fa-solid fa-crown pro-mark"></i><span>DEV ABIR</span></div>
+            <div class="pro-badge"><i class="fa-solid fa-crown pro-mark"></i><span>PANEL VAI</span></div>
         </div>
         <div class="tb-right">
             <button type="button" class="tb-nav-chip" onclick="openView('indexer')"><i class="fa-solid fa-satellite-dish"></i><span>Indexer</span></button>
@@ -496,7 +488,7 @@ button.abir-pop-btn.ok{box-shadow:var(--keyg)!important}
     <div class="shell">
         <div class="tab-page active" id="page-home">
             <div class="buy-banner" onclick="openBuyCredits()">
-                <div class="bb-left"><div class="bb-ic"><i class="fa-solid fa-cart-shopping"></i></div><div><div class="bb-title">Buy Credits • Dev Abir</div><div class="bb-sub"><span><b>Basic</b> $1.00</span><span><b>Premium</b> $20.00</span></div></div></div>
+                <div class="bb-left"><div class="bb-ic"><i class="fa-solid fa-cart-shopping"></i></div><div><div class="bb-title">Buy Credits • PANEL VAI</div><div class="bb-sub"><span><b>Basic</b> $1.00</span><span><b>Premium</b> $20.00</span></div></div></div>
                 <i class="fa-solid fa-chevron-right" style="color:var(--cyan)"></i>
             </div>
             <div class="card">
@@ -534,8 +526,8 @@ button.abir-pop-btn.ok{box-shadow:var(--keyg)!important}
             </div>
         </div>
         <div class="tab-page" id="page-coupons">
-            <div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-ticket"></i></div><div class="card-title">Redeem Coupon</div></div>
-                <div class="field"><label>Coupon Code</label><input id="coupon-input" type="text" placeholder="ABIR-XXXXXXXX" style="text-transform:uppercase"></div>
+            <div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-ticket"></i></div><div class="card-title">PANEL VAI • Redeem Coupon</div></div>
+                <div class="field"><label>Coupon Code</label><input id="coupon-input" type="text" placeholder="PANELVAI-XXXXXXXX" style="text-transform:uppercase"></div>
                 <button type="button" class="launch-btn shine-btn" onclick="redeemCoupon()"><i class="fa-solid fa-check"></i> Redeem Code</button><div id="redeem-msg" class="msg"></div></div>
         </div>
         <div class="tab-page" id="page-history">
@@ -554,7 +546,7 @@ button.abir-pop-btn.ok{box-shadow:var(--keyg)!important}
                 <button type="button" class="launch-btn shine-btn" onclick="changePassword()"><i class="fa-solid fa-key"></i> Update Password</button><div id="pw-msg" class="msg"></div>
             </div>
         </div>
-        <div class="dev-footer"><b>PANEL VAI GLORY BOT V2 PRO 👑</b> • Exclusively developed by <b>Abir (Dev Abir)</b>.<br>⚠️ Do not steal or rebrand this file under another name — strict action will be taken.</div>
+        <div class="dev-footer"><b>PANEL VAI GLORY BOT V2 PRO 👑</b> • PANEL VAI</div>
     </div>
     <nav class="nav">
         <button type="button" class="nav-btn active" data-tab="home" onclick="switchTab('home',this)"><i class="fa-solid fa-house"></i>Home</button>
@@ -569,7 +561,7 @@ button.abir-pop-btn.ok{box-shadow:var(--keyg)!important}
     <div class="wrap">
         <header class="top">
             <div class="brand"><div class="logo-orbit logo"><div class="logo-inner"><img src="https://www.image2url.com/r2/default/images/1797605912301-e9993111-edec-4ceb-a17a-f6c33967c19a.jpg" alt="Logo" referrerpolicy="no-referrer" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='grid'"><span class="logo-fallback">PV</span></div></div>
-                <div><div class="brand-row"><h1 class="shimmer-brand">PANEL VAI GLORY BOT V2 PRO <span class="crown">👑</span></h1><span class="live-pill"><i></i>LIVE</span></div><p>Developed by Dev Abir • Live clan telemetry, weekly glory &amp; match indexer</p></div>
+                <div><div class="brand-row"><h1 class="shimmer-brand">PANEL VAI GLORY BOT V2 PRO <span class="crown">👑</span></h1><span class="live-pill"><i></i>LIVE</span></div><p>Powered by PANEL VAI • Live clan telemetry, weekly glory &amp; match indexer</p></div>
             </div>
             <div class="actions">
                 <button type="button" class="btn" onclick="openUserOrLogin()"><i class="fa-solid fa-house-user"></i>Guild Panel</button>
@@ -593,7 +585,7 @@ button.abir-pop-btn.ok{box-shadow:var(--keyg)!important}
             <section class="panel"><div class="panel-head"><h2><i class="fa-solid fa-robot"></i>Bot Accounts</h2><div class="filters"><button type="button" class="ftab active" data-filter="all">All</button><button type="button" class="ftab" data-filter="match">In Match</button><button type="button" class="ftab" data-filter="search">Searching</button><button type="button" class="ftab" data-filter="paused">Paused</button><input class="search" id="search" placeholder="Search name / guild / UID"></div></div><div class="account-list" id="accounts"><div class="empty">Loading account data…</div></div></section>
             <section class="panel"><div class="panel-head"><h2><i class="fa-solid fa-terminal"></i>Live Activity Log</h2><div class="filters"><button type="button" class="ftab active" data-lfilter="all">All</button><button type="button" class="ftab" data-lfilter="success">OK</button><button type="button" class="ftab" data-lfilter="warning">Warn</button><button type="button" class="ftab" data-lfilter="error">Err</button><input class="search" id="log-search" style="width:130px" placeholder="Filter logs"><button type="button" class="btn small" id="clear-logs">Clear</button></div></div><div class="logs" id="logs"><div class="empty">Loading activity…</div></div></section>
         </main>
-        <div class="dev-footer"><b>PANEL VAI GLORY BOT V2 PRO 👑</b> • By <b>Abir (Dev Abir)</b> | ⚠️ Theft or unauthorized rebranding is strictly prohibited.</div>
+        <div class="dev-footer"><b>PANEL VAI GLORY BOT V2 PRO 👑</b> • PANEL VAI</div>
     </div>
     <div class="overlay" id="overlay"><form class="dialog" id="account-form"><h3><i class="fa-solid fa-user-plus" style="color:var(--cyan)"></i>Add Bot Account</h3><div class="field"><label for="idx-uid">Account UID</label><input id="idx-uid" autocomplete="off" required></div><div class="field"><label for="idx-password">Password</label><input id="idx-password" type="password" autocomplete="off" required></div><div class="dialog-actions"><button class="btn" type="button" id="cancel">Cancel</button><button class="btn primary shine-btn" type="submit">Add Bot</button></div></form></div>
     <div class="overlay" id="confirm-overlay"><div class="dialog"><h3><i class="fa-solid fa-trash-can" style="color:var(--red)"></i>Remove Account</h3><div id="confirm-msg" style="font-size:12.5px;color:var(--dim);line-height:1.5"></div><div class="dialog-actions"><button class="btn" type="button" id="confirm-no">Cancel</button><button class="btn danger" type="button" id="confirm-yes">Remove</button></div></div></div>
@@ -611,21 +603,21 @@ button.abir-pop-btn.ok{box-shadow:var(--keyg)!important}
                     <button class="lg-btn shine-btn" id="admin-login-btn" type="submit"><i class="fa-solid fa-unlock"></i> Unlock Panel</button>
                     <button class="lg-back-btn" type="button" onclick="openUserOrLogin()"><i class="fa-solid fa-arrow-left"></i> Back to User Panel</button>
                 </form>
-                <div class="login-note"><i class="fa-solid fa-lock"></i><span>Protected Owner &amp; Admin access · Dev Abir</span></div>
+                <div class="login-note"><i class="fa-solid fa-lock"></i><span>Protected Owner &amp; Admin access · PANEL VAI</span></div>
             </div>
         </div>
     </div>
     <div id="admin-content">
         <div class="shell">
             <div class="topbar">
-                <div class="tb-left"><div class="logo-orbit tb-ic"><div class="logo-inner"><img src="https://www.image2url.com/r2/default/images/1797605912301-e9993111-edec-4ceb-a17a-f6c33967c19a.jpg" alt="Logo" referrerpolicy="no-referrer" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='grid'"><span class="logo-fallback">PV</span></div></div><div><div class="tb-name"><span class="shimmer-brand">PANEL VAI GLORY BOT V2 PRO <span class="crown">👑</span></span> <span class="role-pill" id="adm-role-badge">ADMIN</span></div><div class="tb-sub">Master Control • Dev Abir</div></div></div>
+                <div class="tb-left"><div class="logo-orbit tb-ic"><div class="logo-inner"><img src="https://www.image2url.com/r2/default/images/1797605912301-e9993111-edec-4ceb-a17a-f6c33967c19a.jpg" alt="Logo" referrerpolicy="no-referrer" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='grid'"><span class="logo-fallback">PV</span></div></div><div><div class="tb-name"><span class="shimmer-brand">PANEL VAI GLORY BOT V2 PRO <span class="crown">👑</span></span> <span class="role-pill" id="adm-role-badge">ADMIN</span></div><div class="tb-sub">Master Control • PANEL VAI</div></div></div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
                     <button type="button" class="btn" onclick="openView('dashboard')"><i class="fa-solid fa-house-user"></i> User Panel</button>
                     <button type="button" class="btn" onclick="openView('indexer')"><i class="fa-solid fa-satellite-dish"></i> Indexer</button>
                     <button type="button" class="btn btn-danger" onclick="logout('login')"><i class="fa-solid fa-right-from-bracket"></i> Exit</button>
                 </div>
             </div>
-            <div class="admin-intro"><div><div class="intro-kicker">PANEL VAI GLORY BOT V2 PRO 👑 · DEV ABIR</div><div class="intro-title">Welcome to your control room</div><div class="intro-copy">Manage users, credits, notices, and launches from one place.</div></div><div class="admin-tools"><input id="admin-search" class="admin-search" type="search" placeholder="Search users, coupons, history…"><button class="btn btn-gold shine-btn" id="refresh-admin" type="button" onclick="admManualRefresh()"><i class="fa-solid fa-rotate"></i> Refresh data</button></div></div>
+            <div class="admin-intro"><div><div class="intro-kicker">PANEL VAI GLORY BOT V2 PRO 👑 · PANEL VAI</div><div class="intro-title">Welcome to your control room</div><div class="intro-copy">Manage users, credits, notices, and launches from one place.</div></div><div class="admin-tools"><input id="admin-search" class="admin-search" type="search" placeholder="Search users, coupons, history…"><button class="btn btn-gold shine-btn" id="refresh-admin" type="button" onclick="admManualRefresh()"><i class="fa-solid fa-rotate"></i> Refresh data</button></div></div>
             <nav class="admin-nav"><a class="active" href="#overview"><i class="fa-solid fa-chart-pie"></i>Overview</a><a href="#squads"><i class="fa-solid fa-server"></i>Live Squads</a><a href="#logs"><i class="fa-solid fa-terminal"></i>Live Logs</a><a href="#tools"><i class="fa-solid fa-wand-magic-sparkles"></i>Quick tools</a><a href="#engine"><i class="fa-solid fa-sliders"></i>Engine</a><a href="#coupons"><i class="fa-solid fa-ticket"></i>Coupons</a><a href="#users"><i class="fa-solid fa-users"></i>Users</a><a href="#history"><i class="fa-solid fa-clock-rotate-left"></i>History</a></nav>
             <div class="adm-bulk-bar">
                 <button class="adm-chip-btn gold" type="button" onclick="admBulkAction('sync_guilds')"><i class="fa-solid fa-arrows-rotate"></i>Sync All Guilds</button>
@@ -652,11 +644,11 @@ button.abir-pop-btn.ok{box-shadow:var(--keyg)!important}
                 <div class="card" id="lock-card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-lock"></i></div><div class="card-title">Update / Lock System</div></div><div class="card-body"><div class="info"><i class="fa-solid fa-circle-info"></i><div>Lock the whole site (e.g. when a problem happens or Version 2 is coming). Users see your message and cannot log in, sign up or launch squads. This Admin panel keeps working.</div></div><div class="field"><label>Current Status</label><input id="lock-status" type="text" readonly></div><div class="field"><label>Title shown to users</label><input id="lock-title-in" type="text" placeholder="e.g. Version 2 is coming" autocomplete="off"></div><div class="field"><label>Message shown to users</label><textarea id="lock-msg-in" placeholder="Write anything here..."></textarea></div><div class="lock-btns"><button type="button" class="btn btn-danger shine-btn" onclick="admSetLock(true)"><i class="fa-solid fa-lock"></i> Lock Site</button><button type="button" class="btn btn-gold shine-btn" onclick="admSetLock(false)"><i class="fa-solid fa-lock-open"></i> Unlock Site</button></div><div id="lock-resp" class="msg"></div></div></div>
                 <div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-list"></i></div><div class="card-title">Active Notices</div></div><div class="scroll" id="notices-box" style="max-height:220px"><div class="empty"><i class="fa-solid fa-bullhorn"></i>No notices</div></div></div>
             </div>
-            <div class="card section-card" id="coupons"><div class="card-head" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><div style="display:flex;align-items:center;gap:10px"><div class="card-ic"><i class="fa-solid fa-ticket"></i></div><div class="card-title">All Coupons</div></div><div class="adm-acts"><button class="adm-chip-btn active" type="button" data-cf="all" onclick="admSetCouponFilter('all',this)">All</button><button class="adm-chip-btn" type="button" data-cf="unused" onclick="admSetCouponFilter('unused',this)">Unused</button><button class="adm-chip-btn" type="button" data-cf="used" onclick="admSetCouponFilter('used',this)">Used</button><button class="adm-chip-btn danger" type="button" onclick="admClearUsedCoupons()"><i class="fa-solid fa-trash"></i>Clear Used</button></div></div><div class="scroll" id="coupons-box"><div class="empty"><i class="fa-solid fa-ticket"></i>Loading...</div></div></div>
+            <div class="card section-card" id="coupons"><div class="card-head" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><div style="display:flex;align-items:center;gap:10px"><div class="card-ic"><i class="fa-solid fa-ticket"></i></div><div class="card-title">All Coupons</div></div><div class="adm-acts"><button class="adm-chip-btn gold" type="button" onclick="admOpenCouponModal()"><i class="fa-solid fa-plus"></i>Add Coupon</button><button class="adm-chip-btn active" type="button" data-cf="all" onclick="admSetCouponFilter('all',this)">All</button><button class="adm-chip-btn" type="button" data-cf="unused" onclick="admSetCouponFilter('unused',this)">Available</button><button class="adm-chip-btn" type="button" data-cf="used" onclick="admSetCouponFilter('used',this)">Used up</button><button class="adm-chip-btn danger" type="button" onclick="admClearUsedCoupons()"><i class="fa-solid fa-trash"></i>Clear Used</button></div></div><div class="scroll" id="coupons-box"><div class="empty"><i class="fa-solid fa-ticket"></i>Loading...</div></div></div>
             <div class="card section-card" id="logs"><div class="card-head" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><div style="display:flex;align-items:center;gap:10px"><div class="card-ic"><i class="fa-solid fa-terminal"></i></div><div class="card-title">Live Console Logs</div></div><div class="adm-acts"><button class="adm-chip-btn active" type="button" data-lf="all" onclick="admSetLogFilter('all',this)">All</button><button class="adm-chip-btn" type="button" data-lf="match" onclick="admSetLogFilter('match',this)">Matches</button><button class="adm-chip-btn" type="button" data-lf="error" onclick="admSetLogFilter('error',this)">Errors</button></div></div><div class="scroll" id="logs-box" style="max-height:260px"><div class="empty"><i class="fa-solid fa-terminal"></i>Loading logs...</div></div></div>
             <div class="card section-card" id="users"><div class="card-head" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><div style="display:flex;align-items:center;gap:10px"><div class="card-ic"><i class="fa-solid fa-users"></i></div><div class="card-title">All Users</div></div><button class="adm-chip-btn gold" type="button" onclick="admToggleCreateUserBox()"><i class="fa-solid fa-user-plus"></i>New User</button></div><div id="create-user-box" style="display:none;padding:12px 14px;border-bottom:1px solid var(--line)"><div class="eng-grid" style="grid-template-columns:1fr 1fr 110px auto;align-items:end;margin:0"><div class="field" style="margin:0"><label>Username</label><input id="nu-name" type="text" placeholder="username"></div><div class="field" style="margin:0"><label>Password (≥4)</label><input id="nu-pw" type="text" placeholder="password"></div><div class="field" style="margin:0"><label>Credits</label><input id="nu-cr" type="number" min="0" value="4"></div><button class="btn btn-gold" type="button" onclick="admCreateUser()" style="height:42px"><i class="fa-solid fa-check"></i> Create</button></div></div><div class="scroll" id="users-box"><div class="empty"><i class="fa-solid fa-users"></i>Loading...</div></div></div>
             <div class="card section-card" id="history"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-clock-rotate-left"></i></div><div class="card-title">Launch History (all users)</div></div><div class="scroll" id="history-box"><div class="empty"><i class="fa-solid fa-clock-rotate-left"></i>Loading...</div></div></div>
-            <div class="dev-footer"><b>PANEL VAI GLORY BOT V2 PRO 👑</b> • Exclusively owned by <b>Abir (Dev Abir)</b>.<br>⚠️ Stealing or rebranding this software under another credit is strictly prohibited — action will be taken.</div>
+            <div class="dev-footer"><b>PANEL VAI GLORY BOT V2 PRO 👑</b> • PANEL VAI</div>
         </div>
     </div>
     <div id="adm-pop-bg" style="position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,3,5,.82);backdrop-filter:blur(14px)"><div style="width:min(390px,100%);padding:22px 20px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line2)"><div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><div style="width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(251,191,36,.14);color:var(--cyan)"><i class="fa-solid fa-shield-halved"></i></div><div><div style="font-size:9.5px;font-weight:700;text-transform:uppercase;color:var(--muted)">Admin Control</div><div style="font-size:15px;font-weight:800;margin-top:2px" id="adm-pop-tt">Confirm Action</div></div></div><div style="font-size:12.5px;line-height:1.5;color:var(--dim);margin-bottom:14px" id="adm-pop-msg"></div><input id="adm-pop-input" type="text" style="display:none;width:100%;height:40px;padding:0 12px;border-radius:10px;background:rgba(14,5,8,.8);border:1px solid var(--line);color:#fff;margin-bottom:14px;outline:none"><div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><button type="button" id="adm-pop-no" style="height:38px;border-radius:10px;font-size:12px;font-weight:750;background:rgba(255,255,255,.08);color:#fff;border:0;cursor:pointer">Cancel</button><button type="button" id="adm-pop-yes" style="height:38px;border-radius:10px;font-size:12px;font-weight:750;background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff;border:0;cursor:pointer">Confirm</button></div></div></div>
@@ -664,16 +656,25 @@ button.abir-pop-btn.ok{box-shadow:var(--keyg)!important}
 
 <!-- SHARED MODALS -->
 <div class="modal-bg" id="squad-modal"><div class="modal"><div class="modal-head"><h3><i class="fa-solid fa-users"></i>Squad Info</h3><button type="button" class="modal-close" onclick="closeSquadModal()"><i class="fa-solid fa-xmark"></i></button></div><div id="squad-body"></div><div class="squad-download" id="squad-download" hidden><button class="squad-download-btn shine-btn" type="button" onclick="downloadSquadInfo()"><i class="fa-solid fa-file-arrow-down"></i> Download Squad Info</button></div></div></div>
-<div class="notice-modal-bg" id="notice-bg"><div class="notice-modal"><button type="button" class="notice-x" onclick="closeNotice()"><i class="fa-solid fa-xmark"></i></button><div class="notice-check"><i class="fa-solid fa-check"></i></div><div class="notice-title" id="notice-title">Important Update</div><div class="notice-msg" id="notice-msg"></div><button type="button" class="notice-btn shine-btn" onclick="contactOwner()">Got It / Contact Dev Abir</button></div></div>
+<div class="notice-modal-bg" id="notice-bg"><div class="notice-modal"><button type="button" class="notice-x" onclick="closeNotice()"><i class="fa-solid fa-xmark"></i></button><div class="notice-check"><i class="fa-solid fa-check"></i></div><div class="notice-title" id="notice-title">Important Update</div><div class="notice-msg" id="notice-msg"></div><button type="button" class="notice-btn shine-btn" onclick="contactOwner()">Got It / Contact PANEL VAI</button></div></div>
 <div class="modal-bg" id="details-modal"><div class="modal"><div class="modal-head"><h3><i class="fa-solid fa-circle-info"></i>Guild Details</h3><button type="button" class="modal-close" onclick="closeDetailsModal()"><i class="fa-solid fa-xmark"></i></button></div><div id="details-body"></div></div></div>
-<div class="abir-pop-bg" id="abir-confirm-bg"><div class="abir-pop-card"><div class="abir-pop-head"><div class="abir-pop-ic" id="abir-pop-ic"><i class="fa-solid fa-triangle-exclamation"></i></div><div><div class="abir-pop-ey" id="abir-pop-ey">Confirm</div><div class="abir-pop-tt" id="abir-pop-tt">Are you sure?</div></div></div><div class="abir-pop-meta" id="abir-pop-meta"></div><div class="abir-pop-msg" id="abir-pop-msg"></div><div class="abir-pop-acts"><button type="button" class="abir-pop-btn cancel" id="abir-pop-cancel">Cancel</button><button type="button" class="abir-pop-btn ok" id="abir-pop-ok">Confirm</button></div></div></div>
+<div class="pv-pop-bg" id="pv-confirm-bg"><div class="pv-pop-card"><div class="pv-pop-head"><div class="pv-pop-ic" id="pv-pop-ic"><i class="fa-solid fa-triangle-exclamation"></i></div><div><div class="pv-pop-ey" id="pv-pop-ey">Confirm</div><div class="pv-pop-tt" id="pv-pop-tt">Are you sure?</div></div></div><div class="pv-pop-meta" id="pv-pop-meta"></div><div class="pv-pop-msg" id="pv-pop-msg"></div><div class="pv-pop-acts"><button type="button" class="pv-pop-btn cancel" id="pv-pop-cancel">Cancel</button><button type="button" class="pv-pop-btn ok" id="pv-pop-ok">Confirm</button></div></div></div>
 <div class="premium-load" id="premium-load"><div class="launch-modal-box"><div class="lm-head"><div class="lm-hl"><div class="lm-ic"><i class="fa-solid fa-bolt"></i></div><div><div class="lm-ey">NEW GROUP</div><div class="lm-tt">Launching your group</div></div></div><button class="lm-x" type="button" onclick="closeLaunchModal()"><i class="fa-solid fa-xmark"></i></button></div><div class="lm-sub">Live updates from the guest generator &amp; launch service.</div><div class="lm-info"><div class="lm-row"><span class="k">Region</span><span class="v" id="lm-region">BD</span></div><div class="lm-row"><span class="k">Clan ID</span><span class="v" id="lm-clan">—</span></div><div class="lm-row"><span class="k">Cost</span><span class="v gold" id="lm-cost">4 credits</span></div></div><div class="lm-steps-box"><div class="lm-3steps"><div class="lm-st done" id="lm-s1"><div class="lm-st-ic"><i class="fa-solid fa-check"></i></div><b>Connect</b></div><div class="lm-line done" id="lm-l1"></div><div class="lm-st active" id="lm-s2"><div class="lm-st-ic"><i class="fa-solid fa-user-group"></i></div><b>Accounts</b></div><div class="lm-line" id="lm-l2"></div><div class="lm-st" id="lm-s3"><div class="lm-st-ic"><i class="fa-solid fa-shield-halved"></i></div><b>Group ready</b></div></div><div class="lm-gen-title" id="lm-gen-title">Generating accounts · 0 of 4</div><div class="lm-gen-grid"><div><div class="lbl">Accounts generated</div><div class="num" id="lm-gen-count">0 / 4</div></div><div style="text-align:right"><div class="lbl">Elapsed</div><div class="num" id="lm-elapsed">0:00</div></div></div><div class="lm-bar"><i id="lm-bar-fill"></i></div><div class="lm-live-line"><span class="lm-spin-sm"></span><span id="lm-live-msg">Connecting...</span></div></div><button class="lm-foot-btn" type="button" id="lm-foot-btn" disabled>Launching...</button></div></div>
-<div class="abir-pop-bg" id="idx-gate-bg"><form class="abir-pop-card" onsubmit="submitIdxGate(event)">
-    <div class="abir-pop-head"><div class="abir-pop-ic"><i class="fa-solid fa-satellite-dish"></i></div><div><div class="abir-pop-ey">Protected</div><div class="abir-pop-tt">Live Indexer Access</div></div></div>
-    <div class="abir-pop-msg">Enter the Admin / Owner panel password to open the Live Indexer.</div>
+<div class="pv-pop-bg" id="cp-modal-bg"><form class="pv-pop-card" onsubmit="admSubmitCouponModal(event)">
+    <div class="pv-pop-head"><div class="pv-pop-ic"><i class="fa-solid fa-ticket"></i></div><div><div class="pv-pop-ey">PANEL VAI • Coupons</div><div class="pv-pop-tt">Add Coupon</div></div></div>
+    <div class="cp-field"><label>Redeem code (what users will type)</label><input class="gate-input" id="cp-new-code" type="text" placeholder="e.g. PANELVAI-WELCOME" autocomplete="off" maxlength="32" required style="text-transform:uppercase"></div>
+    <div class="cp-field"><label>How many coins will they get?</label><input class="gate-input" id="cp-new-coins" type="number" min="1" max="1000000" value="10" required></div>
+    <div class="cp-field"><label>Who can use it? (max users, 0 = everyone)</label><input class="gate-input" id="cp-new-max" type="number" min="0" max="1000000" value="0" required></div>
+    <div class="cp-note">Each user can redeem a code only once.</div>
+    <div id="cp-new-err"></div>
+    <div class="pv-pop-acts"><button type="button" class="pv-pop-btn cancel" onclick="admCloseCouponModal()">Cancel</button><button type="submit" class="pv-pop-btn ok">Create Coupon</button></div>
+</form></div>
+<div class="pv-pop-bg" id="idx-gate-bg"><form class="pv-pop-card" onsubmit="submitIdxGate(event)">
+    <div class="pv-pop-head"><div class="pv-pop-ic"><i class="fa-solid fa-satellite-dish"></i></div><div><div class="pv-pop-ey">Protected</div><div class="pv-pop-tt">Live Indexer Access</div></div></div>
+    <div class="pv-pop-msg">Enter the Admin / Owner panel password to open the Live Indexer.</div>
     <input class="gate-input" id="idx-gate-pw" type="password" placeholder="Admin / Owner password" autocomplete="off" required>
     <div id="idx-gate-err"></div>
-    <div class="abir-pop-acts"><button type="button" class="abir-pop-btn cancel" onclick="closeIdxGate()">Cancel</button><button type="submit" class="abir-pop-btn ok">Unlock</button></div>
+    <div class="pv-pop-acts"><button type="button" class="pv-pop-btn cancel" onclick="closeIdxGate()">Cancel</button><button type="submit" class="pv-pop-btn ok">Unlock</button></div>
 </form></div>
 <div class="notice-modal-bg" id="lock-screen"><div class="notice-modal">
     <div class="logo-orbit logo-box" style="margin:0 auto 16px"><div class="logo-inner"><img src="https://www.image2url.com/r2/default/images/1797605912301-e9993111-edec-4ceb-a17a-f6c33967c19a.jpg" alt="Logo" referrerpolicy="no-referrer" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='grid'"><span class="logo-fallback">PV</span></div></div>
@@ -955,7 +956,7 @@ function renderGroups(teams, accs, logs, statsData){
         const first = clanTeams[0] || {}, sInfo = (statsData && statsData.clans && statsData.clans[cid]) || {}, tInfo = first.clan_info || {};
         const cInfo = (tInfo.sync_ok || (!sInfo.sync_ok && tInfo.clan_name)) ? Object.assign({}, sInfo, tInfo) : Object.assign({}, tInfo, sInfo);
         const clanName = cInfo.clan_name || first.clan_name || ("Guild " + cid), region = String(cInfo.region || first.region || "BD").toUpperCase();
-        const lv = Number(cInfo.level || 1), slogan = cInfo.slogan || "PANEL VAI GLORY BOT V2 PRO 👑 · Dev Abir", members = Number(cInfo.member_count || 0), cap = Number(cInfo.capacity || 55);
+        const lv = Number(cInfo.level || 1), slogan = cInfo.slogan || "PANEL VAI GLORY BOT V2 PRO 👑", members = Number(cInfo.member_count || 0), cap = Number(cInfo.capacity || 55);
         const capUid = cInfo.captain_uid ? String(cInfo.captain_uid) : "—", clanT = Number(cInfo.total_glory || 0), clanW = Number(cInfo.weekly_glory || 0), wkGain = Number(cInfo.weekly_gained || 0);
         let gSum = 0, gGain = 0, mDone = 0, mLive = 0, maxUp = 1;
         const nodes = clanTeams.map(t => {
@@ -1041,17 +1042,17 @@ async function resetClanBaseline(clanId, region){
     try{ const d = await (await fetch("/api/clan/reset_baseline", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({clan_id:clanId, region:region||"BD"})})).json(); if(d.ok){ toast("Baseline updated", "success"); await loadBots(); } else toast(d.error||"Failed", "error"); }catch(_){ toast("Network error", "error"); }
 }
 
-let _abirConfirmResolve = null;
-function _closeUiConfirm(v){ $("abir-confirm-bg").classList.remove("active"); if(_abirConfirmResolve){ const fn = _abirConfirmResolve; _abirConfirmResolve = null; fn(Boolean(v)); } }
+let _pvConfirmResolve = null;
+function _closeUiConfirm(v){ $("pv-confirm-bg").classList.remove("active"); if(_pvConfirmResolve){ const fn = _pvConfirmResolve; _pvConfirmResolve = null; fn(Boolean(v)); } }
 function uiConfirm(o){
-    $("abir-pop-ey").innerText = o.eyebrow || "Confirm"; $("abir-pop-tt").innerText = o.title || "Are you sure?"; $("abir-pop-msg").innerText = o.message || "";
-    const m = $("abir-pop-meta"); if(o.meta){ m.innerHTML = `<span>${esc(o.meta)}</span><span>${esc(o.metaRight||"")}</span>`; m.classList.add("show"); } else m.classList.remove("show");
-    $("abir-pop-ic").className = "abir-pop-ic" + (o.danger ? " danger" : "");
-    $("abir-pop-ok").className = "abir-pop-btn ok" + (o.danger ? " danger" : ""); $("abir-pop-ok").innerText = o.confirmText || "Confirm";
-    $("abir-confirm-bg").classList.add("active");
-    return new Promise(r => { _abirConfirmResolve = r; });
+    $("pv-pop-ey").innerText = o.eyebrow || "Confirm"; $("pv-pop-tt").innerText = o.title || "Are you sure?"; $("pv-pop-msg").innerText = o.message || "";
+    const m = $("pv-pop-meta"); if(o.meta){ m.innerHTML = `<span>${esc(o.meta)}</span><span>${esc(o.metaRight||"")}</span>`; m.classList.add("show"); } else m.classList.remove("show");
+    $("pv-pop-ic").className = "pv-pop-ic" + (o.danger ? " danger" : "");
+    $("pv-pop-ok").className = "pv-pop-btn ok" + (o.danger ? " danger" : ""); $("pv-pop-ok").innerText = o.confirmText || "Confirm";
+    $("pv-confirm-bg").classList.add("active");
+    return new Promise(r => { _pvConfirmResolve = r; });
 }
-$("abir-pop-ok").onclick = () => _closeUiConfirm(true); $("abir-pop-cancel").onclick = () => _closeUiConfirm(false);
+$("pv-pop-ok").onclick = () => _closeUiConfirm(true); $("pv-pop-cancel").onclick = () => _closeUiConfirm(false);
 
 async function restartGuild(groupId){
     const t = _findSquad(groupId); if(!t) return; const gid = String(t.group_id || t.clan_id || groupId);
@@ -1095,7 +1096,7 @@ async function showSquadInfo(groupId, clanId){
 function copySquadValue(btn){ copyText(btn.dataset.copy||"", btn.dataset.label||"Value"); }
 function downloadSquadInfo(){
     if(!currentSquadExport || !currentSquadExport.bots.length) return;
-    const lines = ["PANEL VAI GLORY BOT V2 PRO 👑 (by Dev Abir) — SQUAD INFO", "Guild: " + currentSquadExport.clanId, "", ...currentSquadExport.bots.flatMap((b,i)=>["BOT "+(i+1),"Name: "+(b.nickname||""),"UID: "+(b.auth_uid||""),"Account ID: "+(b.account_id||""),"Password: "+(b.password||""),"Token: "+(b.token||""),""])];
+    const lines = ["PANEL VAI GLORY BOT V2 PRO 👑 — SQUAD INFO", "Guild: " + currentSquadExport.clanId, "", ...currentSquadExport.bots.flatMap((b,i)=>["BOT "+(i+1),"Name: "+(b.nickname||""),"UID: "+(b.auth_uid||""),"Account ID: "+(b.account_id||""),"Password: "+(b.password||""),"Token: "+(b.token||""),""])];
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\uFEFF"+lines.join("\r\n")], {type:"text/plain"})); a.download = "PANEL-VAI-Squad-"+currentSquadExport.clanId+".txt"; a.click();
 }
 function closeSquadModal(){ $("squad-modal").classList.remove("active"); }
@@ -1156,11 +1157,11 @@ async function changePassword(){
 function toggleAvatarMenu(){ $("avatar-menu").classList.toggle("active"); }
 function closeAvatarMenu(){ $("avatar-menu").classList.remove("active"); }
 document.addEventListener("click", e => { if(!e.target.closest("#avatar-menu") && !e.target.closest("#tb-avatar")) closeAvatarMenu(); });
-function openBuyCredits(){ toast("Contact Abir (Dev Abir) to buy credits!", "info"); }
-function contactOwner(){ closeNotice(); toast("Notice closed — PANEL VAI GLORY BOT V2 PRO 👑 (Dev Abir)", "info"); }
-function closeNotice(){ dismissedNotices.add($("notice-title").innerText); try{ localStorage.setItem("abir_notices_seen", JSON.stringify([...dismissedNotices])); }catch(_){} $("notice-bg").classList.remove("active"); }
+function openBuyCredits(){ toast("Contact PANEL VAI to buy credits!", "info"); }
+function contactOwner(){ closeNotice(); toast("Notice closed — PANEL VAI GLORY BOT V2 PRO 👑", "info"); }
+function closeNotice(){ dismissedNotices.add($("notice-title").innerText); try{ localStorage.setItem("pv_notices_seen", JSON.stringify([...dismissedNotices])); }catch(_){} $("notice-bg").classList.remove("active"); }
 async function checkNotices(){
-    try{ const s = localStorage.getItem("abir_notices_seen"); if(s) dismissedNotices = new Set(JSON.parse(s)); }catch(_){}
+    try{ const s = localStorage.getItem("pv_notices_seen"); if(s) dismissedNotices = new Set(JSON.parse(s)); }catch(_){}
     try{ const d = await (await fetch("/api/notices")).json(); if(!d.ok||!d.notices) return; const n = d.notices.find(x=>!dismissedNotices.has(x.title)); if(!n) return; $("notice-title").innerText=n.title; $("notice-msg").innerText=n.message; $("notice-bg").classList.add("active"); }catch(_){}
 }
 function manualRefresh(){ loadBots(); loadMe(false); toast("Refreshed","info"); }
@@ -1375,8 +1376,8 @@ async function admClearUsedCoupons(){ if(!(await adminConfirm("Clear Used","Remo
 async function admLoadCoupons(){
     try{
         const d = await (await fetch("/api/admin/coupons")).json(); let list = d.ok?(d.coupons||[]):[];
-        if(_admCouponFilter==="unused") list=list.filter(c=>!c.used_by); if(_admCouponFilter==="used") list=list.filter(c=>!!c.used_by);
-        $("coupons-box").innerHTML = list.length ? list.map(c=>`<div class="row"><div style="flex:1"><div class="row-code">${esc(c.code)}</div><div class="row-meta"><span><b>${c.credits}</b> credits</span>${c.used_by?`<span class="used">Used by <b>${esc(c.used_by)}</b></span>`:'<span style="color:var(--mint)">Unused</span>'}</div></div><div class="adm-acts"><button class="adm-sm" onclick="admCopyCode('${escAttr(c.code)}')"><i class="fa-solid fa-copy"></i>Copy</button><button class="adm-sm danger" onclick="admDeleteCoupon('${escAttr(c.code)}')"><i class="fa-solid fa-trash"></i></button></div></div>`).join("") : '<div class="empty">No coupons</div>';
+        if(_admCouponFilter==="unused") list=list.filter(c=>!c.exhausted); if(_admCouponFilter==="used") list=list.filter(c=>!!c.exhausted);
+        $("coupons-box").innerHTML = list.length ? list.map(c=>`<div class="row"><div style="flex:1"><div class="row-code">${esc(c.code)}</div><div class="row-meta"><span><b>${c.credits}</b> credits</span><span><b>${c.uses||0}</b>/${c.max_uses>0?c.max_uses:"∞"} used</span>${c.exhausted?'<span class="used">Used up'+(c.used_by?` by <b>${esc(c.used_by)}</b>`:"")+'</span>':'<span style="color:var(--mint)">Available</span>'}</div></div><div class="adm-acts"><button class="adm-sm" onclick="admCopyCode('${escAttr(c.code)}')"><i class="fa-solid fa-copy"></i>Copy</button><button class="adm-sm danger" onclick="admDeleteCoupon('${escAttr(c.code)}')"><i class="fa-solid fa-trash"></i></button></div></div>`).join("") : '<div class="empty">No coupons</div>';
     }catch(_){}
 }
 async function admQuickCredit(u, delta){ const d=await (await fetch("/api/admin/credits/add",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u,amount:delta})})).json(); toast(d.ok?`${u}: ${d.new_balance} cr`:(d.error||"Failed"), d.ok?"success":"error"); admLoadUsers(); admLoadStats(); }
@@ -1424,6 +1425,22 @@ async function admSetLock(lock){
         else { msg.className = "msg err"; msg.innerText = "❌ " + (d.error || "Failed"); }
     }catch(_){ msg.className = "msg err"; msg.innerText = "❌ Network error"; }
 }
+function admOpenCouponModal(){
+    $("cp-new-code").value = ""; $("cp-new-coins").value = 10; $("cp-new-max").value = 0; $("cp-new-err").innerText = "";
+    $("cp-modal-bg").classList.add("active"); setTimeout(() => $("cp-new-code").focus(), 60);
+}
+function admCloseCouponModal(){ $("cp-modal-bg").classList.remove("active"); }
+async function admSubmitCouponModal(e){
+    e.preventDefault(); const err = $("cp-new-err"); err.innerText = "";
+    const code = $("cp-new-code").value.trim().toUpperCase(), credits = parseInt($("cp-new-coins").value, 10), max_uses = parseInt($("cp-new-max").value || "0", 10);
+    if(!code){ err.innerText = "Enter a coupon code"; return; }
+    if(!credits || credits < 1){ err.innerText = "Coins must be at least 1"; return; }
+    try{
+        const d = await (await fetch("/api/admin/coupon/create", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({code, credits, max_uses})})).json();
+        if(d.ok){ admCloseCouponModal(); toast("Coupon " + d.code + " created", "success"); admLoadCoupons(); admLoadStats(); }
+        else err.innerText = d.error || "Failed";
+    }catch(_){ err.innerText = "Network error"; }
+}
 function admCopyCode(c){ copyText(c, "Coupon"); }
 $("admin-search").addEventListener("input", e => { const q=e.target.value.trim().toLowerCase(); document.querySelectorAll("#notices-box .row,#coupons-box .row,#users-box .row,#history-box .row").forEach(r=>{ r.hidden = q!=="" && !r.textContent.toLowerCase().includes(q); }); });
 $("pw-toggle").addEventListener("click", ()=>{ const p=$("pw"), v=p.type==="password"; p.type=v?"text":"password"; $("pw-toggle").innerHTML=v?'<i class="fa-solid fa-eye-slash"></i>':'<i class="fa-solid fa-eye"></i>'; });
@@ -1436,7 +1453,7 @@ setInterval(()=>{
 setInterval(()=>{
     if(document.visibilityState !== "visible" || Date.now() < _touchScrollUntil) return;
     if(activeView === "dashboard"){
-        if(window.innerWidth <= 768 && document.querySelector(".modal-bg.active,.abir-pop-bg.active,.notice-modal-bg.active")) return;
+        if(window.innerWidth <= 768 && document.querySelector(".modal-bg.active,.pv-pop-bg.active,.notice-modal-bg.active")) return;
         if($("page-home").classList.contains("active")) loadBots();
     } else if(activeView === "indexer") idxLoad();
 }, 3000);
