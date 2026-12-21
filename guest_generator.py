@@ -336,11 +336,16 @@ def _save_device_entry(uid_key: str, device_id: str, client_ip: str, dev_tuple: 
             pass
 
 
-def generate_random_name(prefix: str = "PANEL_VAI") -> str:
-    clean_pfx = (prefix or "PANEL_VAI").strip().rstrip("_")
+NAME_MAX_LEN = 12  # in-game nickname length limit
+
+
+def generate_random_name(prefix: str = "PANEL_VAI", suffix_len: int = 4) -> str:
+    """PANELVAI + random chars, always within the in-game nickname limit."""
+    clean_pfx = re.sub(r"[^A-Za-z0-9]", "", prefix or "PANEL_VAI").upper() or "PANELVAI"
+    clean_pfx = clean_pfx[: max(1, NAME_MAX_LEN - suffix_len)]
     chars = string.ascii_uppercase + string.digits
-    suffix = "".join(random.choices(chars, k=5))
-    return f"{clean_pfx}_{suffix}"
+    suffix = "".join(random.choices(chars, k=suffix_len))
+    return f"{clean_pfx}{suffix}"
 
 
 def generate_password() -> str:
@@ -635,11 +640,10 @@ class GarenaClient:
         url = f"{base}/MajorRegister"
         host_hdr = base.replace("https://", "").replace("http://", "").split("/")[0] or "loginbp.ppmainecoonghj.com"
         field14 = bytes(ord(c) ^ KEYSTREAM[i % 32] for i, c in enumerate(open_id))
-        tag = (prefix or "PANEL_VAI").strip().rstrip("_")
         candidates = [
             name,
-            f"{tag}{''.join(random.choices(string.ascii_uppercase + string.digits, k=5))}",
-            f"PV_{''.join(random.choices(string.ascii_uppercase + string.digits, k=5))}",
+            generate_random_name(prefix, 4),
+            generate_random_name(prefix, 4),
         ]
         for cand in candidates:
             fields = {
@@ -1123,7 +1127,7 @@ class AccountGenerator:
         _emit(f"[PANEL VAI] Initializing {mode_label} Guest Generation ({count} accounts, Region: {region})...")
 
         def _worker(idx: int) -> Optional[Dict[str, Any]]:
-            _emit(f"[Account {idx}/{count}] Generating guest credentials ({prefix}_)...")
+            _emit(f"[Account {idx}/{count}] Generating guest credentials ({prefix})...")
             acc = cls.create_one(region=region, prefix=prefix, active_mode=active_mode, callback=_emit)
             if acc:
                 _emit(f"[OK] [Account {idx}/{count}] Created: {acc.get('name')} | UID: {acc.get('uid')} | Status: {acc.get('status')}")
@@ -1153,7 +1157,6 @@ class AccountGenerator:
 if __name__ == "__main__":
     print("=" * 64)
     print("  PANEL VAI GLORY BOT V2 PRO — GUEST ACCOUNT GENERATOR")
-    print("  [WARNING] Unauthorized stealing/rebranding is prohibited!")
     print("=" * 64)
     res = AccountGenerator.generate_batch(count=4, region="BD", prefix="PANEL_VAI", callback=lambda m: print(f"[*] {m}"))
     print(f"\nCompleted! Generated {len(res)} accounts.")
