@@ -164,9 +164,7 @@ TOKEN_CACHE_TTL = 21600
 START_MATCH_INTERVAL = 0.015
 NEW_MATCH_DELAY = 0.02
 MAX_CONCURRENT_MATCHES = 12
-# Seconds a bot stays inside a match after it syncs, then leaves so the squad can queue the next one.
-# 0 = stay until the match ends naturally (very slow: queue is blocked while a match is live).
-FAST_MATCH_LEAVE_SECONDS = float(os.environ.get('FAST_MATCH_LEAVE_SECONDS', '10'))
+FAST_MATCH_LEAVE_SECONDS = float(os.environ.get('FAST_MATCH_LEAVE_SECONDS', '0'))  # 0 = original behaviour
 ENABLE_UDP_SHARDING = False
 MAX_MATCH_DURATION = 900
 MATCH_IDLE_TIMEOUT = 18.0
