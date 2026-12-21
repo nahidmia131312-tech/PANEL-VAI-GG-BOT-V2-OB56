@@ -1,14 +1,7 @@
 # -*- coding: utf-8 -*-
 # ==============================================================================
-#  OB56 ABIR GLORY BOT — Master Web System & Core Server
-#  Developer & Owner: Abir (Dev Abir)
+#  PANEL VAI GLORY BOT V2 PRO — Master Web System & Core Server
 #  Mode: Battle Royale (BR Rank Glory) | Architecture: AIOHTTP Web
-#
-#  [WARNING / সতর্কবার্তা]
-#  This software and source code are exclusively developed & owned by Dev Abir.
-#  Unauthorized copying, stealing, or rebranding under another name/credit
-#  is strictly prohibited. Strict legal & technical action will be taken
-#  against anyone caught stealing or misusing these files.
 # ==============================================================================
 
 import asyncio
@@ -146,19 +139,19 @@ def print_colored(text: str, color: str = Colors.WHITE):
 
 
 def print_success(text: str):
-    print_colored(f"[ABIR OK] {text}", Colors.GREEN)
+    print_colored(f"[PV OK] {text}", Colors.GREEN)
 
 
 def print_error(text: str):
-    print_colored(f"[ABIR ERR] {text}", Colors.RED)
+    print_colored(f"[PV ERR] {text}", Colors.RED)
 
 
 def print_warning(text: str):
-    print_colored(f"[ABIR WARN] {text}", Colors.YELLOW)
+    print_colored(f"[PV WARN] {text}", Colors.YELLOW)
 
 
 def print_info(text: str):
-    print_colored(f"[ABIR INFO] {text}", Colors.CYAN)
+    print_colored(f"[PV INFO] {text}", Colors.CYAN)
 
 
 # ==================== BOT STATE ====================
@@ -198,7 +191,7 @@ class BotState:
                 self.logs = self.logs[-600:]
             lvl = (level or "info").lower()
             color = Colors.CYAN if lvl == "info" else (Colors.GREEN if lvl in ("success", "ok") else (Colors.RED if lvl == "error" else Colors.YELLOW))
-            print_colored(f"[{t}] [ABIR-{lvl.upper()}] {msg}", color)
+            print_colored(f"[{t}] [PV-{lvl.upper()}] {msg}", color)
         except Exception:
             pass
 
@@ -406,8 +399,8 @@ def save_users(users: dict):
 def load_coupons() -> dict:
     if not os.path.exists(COUPONS_FILE):
         default_coupons = {
-            "ABIR-PRO-GLORY": {"credits": 500, "created": time.time(), "used_by": None},
-            "ABIR-WELCOME": {"credits": 50, "created": time.time(), "used_by": None},
+            "PANELVAI-PRO-GLORY": {"credits": 500, "created": time.time(), "used_by": None},
+            "PANELVAI-WELCOME": {"credits": 50, "created": time.time(), "used_by": None},
         }
         save_coupons(default_coupons)
         return default_coupons
@@ -416,6 +409,17 @@ def load_coupons() -> dict:
             return json.load(f)
     except Exception:
         return {}
+
+
+def _coupon_state(c: dict) -> Tuple[int, int, bool]:
+    """Returns (uses, max_uses, exhausted). max_uses 0 = unlimited. Old coupons without max_uses are single-use."""
+    mu_raw = c.get("max_uses")
+    if mu_raw is None:
+        uses = 1 if c.get("used_by") else 0
+        return uses, 1, uses >= 1
+    uses = len(c.get("used_list") or [])
+    mu = int(mu_raw or 0)
+    return uses, mu, (mu > 0 and uses >= mu)
 
 
 def save_coupons(coupons: dict):
@@ -688,7 +692,7 @@ def _refund_user_credits(owner_username: Optional[str], amount: int):
 
 
 # ==================== FOUR-ACCOUNT SQUAD CREATION ====================
-async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "ABIR", owner_username: Optional[str] = None):
+async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "PANEL_VAI", owner_username: Optional[str] = None):
     bot_state.creating = True
     bot_state.create_progress = []
     bot_state.create_meta = {
@@ -719,7 +723,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
 
     accounts = []
     try:
-        _prog(f"[ABIR GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
+        _prog(f"[PV GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
         bot_state.create_meta["step"] = 2
         bot_state.create_meta["stage_text"] = f"Generating accounts · 0 of {count}"
         loop = asyncio.get_running_loop()
@@ -729,7 +733,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             lambda: AccountGenerator.generate_batch(
                 count=count,
                 region=region,
-                prefix=password_prefix or "ABIR",
+                prefix=password_prefix or "PANEL_VAI",
                 active_mode=True,
                 callback=_prog,
             ),
@@ -802,7 +806,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
                 "uid": uid_s,
                 "password": str(a["password"]),
                 "account_id": str(a.get("account_id") or uid_s),
-                "nickname": str(a.get("name") or a.get("nickname") or f"ABIR_{uid_s[-4:]}"),
+                "nickname": str(a.get("name") or a.get("nickname") or f"PANEL_VAI_{uid_s[-4:]}"),
                 "region": region,
                 "level": int(a.get("level", 2) or 2),
                 "exp": int(a.get("exp", 48) or 48),
@@ -828,13 +832,13 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             if entry.get("access_token"):
                 cache_set(uid_s, entry)
 
-        _prog(f"[LAUNCH] Launching {len(accounts)} ABIR BR Glory bot workers into lobby...")
+        _prog(f"[LAUNCH] Launching {len(accounts)} PANEL VAI BR Glory bot workers into lobby...")
         for i, a in enumerate(accounts):
             uid_s = str(a["uid"])
             acc_id_s = str(a.get("account_id") or uid_s)
             bot_state.register_account(
                 uid=acc_id_s,
-                nickname=str(a.get("name") or a.get("nickname") or f"ABIR_{uid_s[-4:]}"),
+                nickname=str(a.get("name") or a.get("nickname") or f"PANEL_VAI_{uid_s[-4:]}"),
                 region=region,
                 level=int(a.get("level", 2) or 2),
                 exp=int(a.get("exp", 48) or 48),
@@ -854,7 +858,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             _prog(f"   [OK] Bot worker {i+1}/{len(accounts)} active (UID: {a['uid']})")
 
         bot_state.create_meta["stage_text"] = f"Group ready · {len(accounts)}/{count} bots live!"
-        _prog(f"[READY] All {len(accounts)} OB56 ABIR GLORY bots active & matchmaking!")
+        _prog(f"[READY] All {len(accounts)} PANEL VAI GLORY bots active & matchmaking!")
         return accounts
 
     except Exception as e:
@@ -873,11 +877,11 @@ async def serve_index(request):
         if os.path.exists(path):
             with open(path, "r", encoding="utf-8") as f:
                 return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>OB56 ABIR GLORY BOT</h1><p>index.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>PANEL VAI GLORY BOT V2 PRO</h1><p>index.html not found</p>", content_type="text/html")
 
 
 async def api_ping(request):
-    return aiohttp.web.json_response({"pong": True, "app": "OB56 ABIR GLORY BOT", "author": "Dev Abir", "version": "OB56"})
+    return aiohttp.web.json_response({"pong": True, "app": "PANEL VAI GLORY BOT V2 PRO", "version": "OB56"})
 
 
 def _resolve_weekly_baseline(ch: dict, cur_t: int, cur_w: int) -> int:
@@ -1023,8 +1027,8 @@ async def api_create_team(request):
         count = max(1, min(4, int(body.get("count", 4))))
         if bot_state.creating:
             return aiohttp.web.json_response({"ok": False, "error": "Creation already in progress"})
-        asyncio.create_task(create_four_accounts(region, clan_id, count, "ABIR"))
-        return aiohttp.web.json_response({"ok": True, "msg": f"Creating {count} ABIR bots for {region}..."})
+        asyncio.create_task(create_four_accounts(region, clan_id, count, "PANEL_VAI"))
+        return aiohttp.web.json_response({"ok": True, "msg": f"Creating {count} PANEL VAI bots for {region}..."})
     except Exception as e:
         return aiohttp.web.json_response({"ok": False, "error": str(e)})
 
@@ -1444,11 +1448,21 @@ async def api_redeem(request):
     body = await request.json()
     code = str(body.get("code", "")).strip().upper()
     coupons = load_coupons()
-    if code not in coupons or coupons[code].get("used_by"):
+    c = coupons.get(code)
+    if not c or _coupon_state(c)[2]:
         return aiohttp.web.json_response({"ok": False, "error": "Invalid or expired coupon"})
-    credits = coupons[code].get("credits", 0)
-    coupons[code]["used_by"] = s["username"]
-    coupons[code]["used_at"] = time.time()
+    uname = s["username"]
+    if uname in (c.get("used_list") or []):
+        return aiohttp.web.json_response({"ok": False, "error": "You have already used this coupon"})
+    credits = c.get("credits", 0)
+    ul = list(c.get("used_list") or [])
+    ul.append(uname)
+    c["used_list"] = ul
+    if c.get("max_uses") is None:
+        c["max_uses"] = 1
+    if int(c.get("max_uses") or 0) == 1:
+        c["used_by"] = uname
+    c["used_at"] = time.time()
     save_coupons(coupons)
     users = load_users()
     if s["username"] in users:
@@ -1476,7 +1490,7 @@ async def api_start_guild(request):
         return aiohttp.web.json_response({"ok": False, "error": "Another squad launch is already in progress. Wait a moment and retry."})
 
     if s["username"] in ("__owner__", "__admin__"):
-        asyncio.create_task(create_four_accounts(region, guild_id, count, "ABIR", owner_username=s["username"]))
+        asyncio.create_task(create_four_accounts(region, guild_id, count, "PANEL_VAI", owner_username=s["username"]))
         return aiohttp.web.json_response({"ok": True, "credits_left": 999999})
 
     users = load_users()
@@ -1492,7 +1506,7 @@ async def api_start_guild(request):
         "at": time.time(),
     })
     save_users(users)
-    asyncio.create_task(create_four_accounts(region, guild_id, count, "ABIR", owner_username=s["username"]))
+    asyncio.create_task(create_four_accounts(region, guild_id, count, "PANEL_VAI", owner_username=s["username"]))
     return aiohttp.web.json_response({"ok": True, "credits_left": u["credits"]})
 
 
@@ -1566,7 +1580,7 @@ async def api_teams(request):
             bots_live.append({
                 "uid": str(live.get("uid") or gid),
                 "auth_uid": auid,
-                "nickname": live.get("nickname") or a.get("nickname") or f"ABIR_{auid[-4:]}",
+                "nickname": live.get("nickname") or a.get("nickname") or f"PANEL_VAI_{auid[-4:]}",
                 "status": st,
                 "is_paused": paused,
                 "active_matches": am,
@@ -1824,7 +1838,7 @@ async def api_squad_info(request):
             account_id = str(a.get("account_id", "")).strip()
             acc_info = bot_state.get_account(auth_uid) or bot_state.get_account(account_id)
             token = acc_info.get("token") or (token_cache.get(auth_uid) or {}).get("token") or a.get("jwt_token") or a.get("token") or ""
-            nickname = acc_info.get("nickname") or a.get("nickname") or f"ABIR_{auth_uid[-4:]}"
+            nickname = acc_info.get("nickname") or a.get("nickname") or f"PANEL_VAI_{auth_uid[-4:]}"
             bots.append({
                 "nickname": nickname,
                 "account_id": account_id or auth_uid,
@@ -2243,11 +2257,22 @@ async def api_admin_create_coupon(request):
     credits = max(1, int(body.get("credits", 1)))
     count = max(1, min(20, int(body.get("count", 1))))
     coupons = load_coupons()
+    custom = str(body.get("code") or "").strip().upper()
+    if custom:
+        if not re.fullmatch(r"[A-Z0-9_-]{3,32}", custom):
+            return aiohttp.web.json_response({"ok": False, "error": "Code must be 3-32 chars: letters, numbers, - or _"})
+        if custom in coupons:
+            return aiohttp.web.json_response({"ok": False, "error": "This coupon code already exists"})
+        credits = min(credits, 1000000)
+        max_uses = max(0, int(body.get("max_uses", 0) or 0))
+        coupons[custom] = {"credits": credits, "created": time.time(), "used_by": None, "max_uses": max_uses, "used_list": []}
+        save_coupons(coupons)
+        return aiohttp.web.json_response({"ok": True, "code": custom, "codes": [custom], "credits": credits, "count": 1, "max_uses": max_uses})
     codes = []
     now_t = time.time()
     for _ in range(count):
-        code = "ABIR-" + secrets.token_hex(4).upper()
-        coupons[code] = {"credits": credits, "created": now_t, "used_by": None}
+        code = "PANELVAI-" + secrets.token_hex(4).upper()
+        coupons[code] = {"credits": credits, "created": now_t, "used_by": None, "max_uses": 1, "used_list": []}
         codes.append(code)
     save_coupons(coupons)
     return aiohttp.web.json_response({"ok": True, "code": codes[0], "codes": codes, "credits": credits, "count": len(codes)})
@@ -2257,7 +2282,10 @@ async def api_admin_coupons(request):
     s = _current_user(request)
     if not s or not s.get("is_admin"):
         return aiohttp.web.json_response({"ok": False, "error": "Unauthorized"})
-    out = [{"code": k, **v} for k, v in load_coupons().items()]
+    out = []
+    for k, v in load_coupons().items():
+        uses, mu, ex = _coupon_state(v)
+        out.append({"code": k, **v, "uses": uses, "max_uses": mu, "exhausted": ex})
     out.sort(key=lambda x: x.get("created", 0), reverse=True)
     return aiohttp.web.json_response({"ok": True, "coupons": out})
 
@@ -2362,7 +2390,7 @@ async def api_admin_coupon_delete(request):
     coupons = load_coupons()
     removed = 0
     if mode == "used":
-        for k in [k for k, v in coupons.items() if v.get("used_by")]:
+        for k in [k for k, v in coupons.items() if _coupon_state(v)[2]]:
             del coupons[k]
             removed += 1
     elif code and code in coupons:
@@ -2587,9 +2615,7 @@ def create_web_app() -> aiohttp.web.Application:
 
 async def main():
     print_colored("================================================================", Colors.MAGENTA)
-    print_colored("              OB56 ABIR GLORY BOT  |  by Dev Abir               ", Colors.MAGENTA)
-    print_colored("  [WARNING] Exclusive Property of Abir (Dev Abir).              ", Colors.YELLOW)
-    print_colored("  Stealing or rebranding under another credit is prohibited!    ", Colors.YELLOW)
+    print_colored("                 PANEL VAI GLORY BOT V2 PRO                  ", Colors.MAGENTA)
     print_colored("================================================================", Colors.MAGENTA)
 
     load_users()
@@ -2600,7 +2626,7 @@ async def main():
     site = aiohttp.web.TCPSite(runner, WEB_HOST, WEB_PORT)
     await site.start()
 
-    print_success(f"OB56 ABIR GLORY BOT Online -> http://localhost:{WEB_PORT}")
+    print_success(f"PANEL VAI GLORY BOT V2 PRO Online -> http://localhost:{WEB_PORT}")
     print_info(f"Unified Web Portal (All 4 Panels) : http://localhost:{WEB_PORT}/")
 
     existing_teams = load_all_team_files()
@@ -2640,7 +2666,7 @@ async def main():
                         "uid": uid,
                         "password": pwd,
                         "account_id": str(a.get("account_id") or uid),
-                        "nickname": str(a.get("nickname") or f"ABIR_{uid[-4:]}"),
+                        "nickname": str(a.get("nickname") or f"PANEL_VAI_{uid[-4:]}"),
                         "region": reg,
                         "level": int(a.get("level", 2) or 2),
                         "exp": int(a.get("exp", 48) or 48),
@@ -2692,7 +2718,7 @@ if __name__ == "__main__":
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
-        print_warning("OB56 ABIR GLORY BOT stopped.")
+        print_warning("PANEL VAI GLORY BOT V2 PRO stopped.")
     finally:
         try:
             br_engine.shutdown_udp_shards()
