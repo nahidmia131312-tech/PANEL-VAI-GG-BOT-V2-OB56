@@ -1,13 +1,6 @@
 # -*- coding: utf-8 -*-
 # ==============================================================================
-#  OB56 ABIR GLORY BOT — Guest Account Generator
-#  Developer & Owner: Abir (Dev Abir)
-#
-#  [WARNING / সতর্কবার্তা]
-#  This software and source code are exclusively developed & owned by Dev Abir.
-#  Unauthorized copying, stealing, or rebranding under another name/credit
-#  is strictly prohibited. Strict legal & technical action will be taken
-#  against anyone caught stealing or misusing these files.
+#  PANEL VAI GLORY BOT V2 PRO — Guest Account Generator
 # ==============================================================================
 
 import hmac
@@ -75,9 +68,9 @@ class Config:
         "US": "es", "SAC": "es", "LK": "en", "VN": "vi", "BR": "pt", "NA": "es"
     }
 
-    BRAND = "ABIR"
-    PASSWORD_PREFIX = "ABIR"
-    NICK_PREFIX = "ABIR"
+    BRAND = "PANEL_VAI"
+    PASSWORD_PREFIX = "PANEL_VAI"
+    NICK_PREFIX = "PANEL_VAI"
 
 
 def _make_httpx_client() -> httpx.Client:
@@ -343,8 +336,8 @@ def _save_device_entry(uid_key: str, device_id: str, client_ip: str, dev_tuple: 
             pass
 
 
-def generate_random_name(prefix: str = "ABIR") -> str:
-    clean_pfx = (prefix or "ABIR").strip().rstrip("_")
+def generate_random_name(prefix: str = "PANEL_VAI") -> str:
+    clean_pfx = (prefix or "PANEL_VAI").strip().rstrip("_")
     chars = string.ascii_uppercase + string.digits
     suffix = "".join(random.choices(chars, k=5))
     return f"{clean_pfx}_{suffix}"
@@ -637,16 +630,16 @@ class GarenaClient:
             time.sleep(0.3 * (att + 1))
         return None
 
-    def major_register(self, release_v: str, access_token: str, open_id: str, name: str, game_version: str, login_url: str, lang: str = "en", prefix: str = "ABIR") -> Optional[str]:
+    def major_register(self, release_v: str, access_token: str, open_id: str, name: str, game_version: str, login_url: str, lang: str = "en", prefix: str = "PANEL_VAI") -> Optional[str]:
         base = login_url.rstrip("/")
         url = f"{base}/MajorRegister"
         host_hdr = base.replace("https://", "").replace("http://", "").split("/")[0] or "loginbp.ppmainecoonghj.com"
         field14 = bytes(ord(c) ^ KEYSTREAM[i % 32] for i, c in enumerate(open_id))
-        tag = (prefix or "ABIR").strip().rstrip("_")
+        tag = (prefix or "PANEL_VAI").strip().rstrip("_")
         candidates = [
             name,
             f"{tag}{''.join(random.choices(string.ascii_uppercase + string.digits, k=5))}",
-            f"AB_{''.join(random.choices(string.ascii_uppercase + string.digits, k=5))}",
+            f"PV_{''.join(random.choices(string.ascii_uppercase + string.digits, k=5))}",
         ]
         for cand in candidates:
             fields = {
@@ -839,7 +832,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "ABIR",
+        prefix: str = "PANEL_VAI",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
@@ -1114,7 +1107,7 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "ABIR",
+        prefix: str = "PANEL_VAI",
         active_mode: bool = True,
         callback=None,
     ) -> List[Dict[str, Any]]:
@@ -1127,7 +1120,7 @@ class AccountGenerator:
                     callback(msg)
 
         mode_label = "Active" if active_mode else "Non-Active"
-        _emit(f"[Dev Abir] Initializing {mode_label} Guest Generation ({count} accounts, Region: {region})...")
+        _emit(f"[PANEL VAI] Initializing {mode_label} Guest Generation ({count} accounts, Region: {region})...")
 
         def _worker(idx: int) -> Optional[Dict[str, Any]]:
             _emit(f"[Account {idx}/{count}] Generating guest credentials ({prefix}_)...")
@@ -1153,16 +1146,16 @@ class AccountGenerator:
                 except Exception:
                     pass
 
-        _emit(f"Generated {len(results)}/{count} ABIR accounts successfully.")
+        _emit(f"Generated {len(results)}/{count} PANEL VAI accounts successfully.")
         return results
 
 
 if __name__ == "__main__":
     print("=" * 64)
-    print("  OB56 ABIR GLORY BOT — GUEST ACCOUNT GENERATOR (Dev Abir)")
+    print("  PANEL VAI GLORY BOT V2 PRO — GUEST ACCOUNT GENERATOR")
     print("  [WARNING] Unauthorized stealing/rebranding is prohibited!")
     print("=" * 64)
-    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="ABIR", callback=lambda m: print(f"[*] {m}"))
+    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="PANEL_VAI", callback=lambda m: print(f"[*] {m}"))
     print(f"\nCompleted! Generated {len(res)} accounts.")
     for r in res:
         print(f"UID: {r['uid']} | Password: {r['password']} | Name: {r['name']}")
