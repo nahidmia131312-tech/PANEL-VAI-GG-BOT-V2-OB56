@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 # ==============================================================================
-#  OB56 ABIR GLORY BOT — Battle Royale Core Engine (High-Glory Fixed)
-#  Developer & Owner: Abir (Dev Abir)
+#  PANEL VAI GLORY BOT V2 PRO — Battle Royale Core Engine
 # ==============================================================================
 
 import sys, asyncio, httpx, random, json, socket, struct, time, os, uuid, threading, atexit
@@ -165,7 +164,9 @@ TOKEN_CACHE_TTL = 21600
 START_MATCH_INTERVAL = 0.015
 NEW_MATCH_DELAY = 0.02
 MAX_CONCURRENT_MATCHES = 12
-FAST_MATCH_LEAVE_SECONDS = 0.0
+# Seconds a bot stays inside a match after it syncs, then leaves so the squad can queue the next one.
+# 0 = stay until the match ends naturally (very slow: queue is blocked while a match is live).
+FAST_MATCH_LEAVE_SECONDS = float(os.environ.get('FAST_MATCH_LEAVE_SECONDS', '10'))
 ENABLE_UDP_SHARDING = False
 MAX_MATCH_DURATION = 900
 MATCH_IDLE_TIMEOUT = 18.0
@@ -249,7 +250,7 @@ GEN_ReleaseVer = 'OB56'
 GEN_UaUnity = f'UnityPlayer/{GEN_uVer} (UnityWebRequest/1.0, libcurl/8.5.0-DEV)'
 GEN_Hkey = '2ee44819e9b4598845141067b281621874d0d5d7af9d8f7e00c1e54715b7d1e3'
 GEN_Akey = GEN_Hkey.encode()
-GEN_NAME_PREFIX = 'ABIR_'
+GEN_NAME_PREFIX = 'PANELVAI'
 
 _FILE_WRITE_LOCK = threading.Lock()
 _IS_LOW_CORE_ENV = (os.cpu_count() or 2) <= 2 or os.path.exists('/data/data/com.termux')
@@ -450,7 +451,7 @@ def _pb(tag, t, color=Colors.WHITE):
         if not isinstance(bot_state, _StubState):
             return
         t_str = datetime.now().strftime('%H:%M:%S')
-        print(f'{color}[{t_str}] [ABIR{tag}] {t}{Colors.RESET}', flush=True)
+        print(f'{color}[{t_str}] [PV{tag}] {t}{Colors.RESET}', flush=True)
     except Exception:
         pass
 
@@ -833,7 +834,7 @@ def cache_get(uid):
                             if jwt:
                                 e = {
                                     'account_id': int(a.get('account_id') or uid),
-                                    'nickname': a.get('nickname') or a.get('name') or f'ABIR_{str(uid)[-4:]}',
+                                    'nickname': a.get('nickname') or a.get('name') or f'PANELVAI{str(uid)[-4:]}',
                                     'region': a.get('region', 'BD'), 'level': int(a.get('level', 2) or 2),
                                     'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt,
                                     'server_time': int(a.get('server_time') or time.time()),
@@ -868,7 +869,7 @@ def cache_get(uid):
                                         if jwt:
                                             e = {
                                                 'account_id': int(a.get('account_id') or uid),
-                                                'nickname': a.get('nickname') or a.get('name') or f'ABIR_{str(uid)[-4:]}',
+                                                'nickname': a.get('nickname') or a.get('name') or f'PANELVAI{str(uid)[-4:]}',
                                                 'region': tdata.get('region', 'BD'), 'level': int(a.get('level', 2) or 2),
                                                 'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt,
                                                 'server_time': int(a.get('server_time') or time.time()),
@@ -4189,7 +4190,7 @@ def load_accounts():
 
 async def main():
     global TEAM_BOTS, USER_GAME_UID, CLAN_ID, AUTO_JOIN_CLAN
-    print_colored('OB56 ABIR GLORY BOT — by Dev Abir')
+    print_colored('PANEL VAI GLORY BOT V2 PRO')
     loop = asyncio.get_running_loop()
     async def _ask(prompt: str) -> str:
         return (await loop.run_in_executor(None, input, prompt)).strip()
