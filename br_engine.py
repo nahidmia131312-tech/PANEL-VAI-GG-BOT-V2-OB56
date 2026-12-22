@@ -600,6 +600,11 @@ def set_group_expected_bots(group_id: Optional[str], count: int):
 
 
 def reset_team_search_state(group_id: Optional[str] = None):
+    _pref = f'{group_id or "default"}-solo-'
+    for _k, _v in list(_team_states.items()):
+        if str(_k).startswith(_pref):
+            _v['consecutive_search_timeouts'] = 0; _v['search_refresh_cycles'] = 0
+            _v['search_stopped'] = False; _v['last_timeout_epoch'] = -1
     ts = _get_team_state(group_id)
     ts['consecutive_search_timeouts'] = 0
     ts['search_refresh_cycles'] = 0
@@ -4126,7 +4131,16 @@ async def run_account_worker(ad, label, group_id=None, clan_id=None):
             await asyncio.gather(*_bg_tasks, return_exceptions=True)
 
 
+SOLO_BOTS = os.environ.get('SOLO_BOTS', '1').strip().lower() not in ('0', 'false', 'no', 'off')
+
+
 async def account_loop_guest(uid, password, region_override=None, clan_override=None, group_id=None):
+    # SOLO_BOTS=1 (default): every bot runs as its own 1-bot group, the same path
+    # that plays matches continuously. A 4-bot squad waits for all 4 to be online and
+    # confirmed after every match and queues far slower. Set SOLO_BOTS=0 for old squad mode.
+    if SOLO_BOTS and not USER_GAME_UID:
+        group_id = f'{group_id or "default"}-solo-{uid}'
+        set_group_expected_bots(group_id, 1)
     while True:
         try:
             print_info(f'[LOGIN] Guest {uid}...')
