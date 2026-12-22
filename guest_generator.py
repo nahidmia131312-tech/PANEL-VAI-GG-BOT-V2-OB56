@@ -902,7 +902,7 @@ class AccountGenerator:
                     "gpu_version": dev_tuple[3],
                 }
 
-                nick = generate_random_name(prefix, fancy=True)
+                nick = generate_random_name(prefix)
                 mreg_nick = api.major_register(release_v, access_token, open_id, nick, Config.GAME_VERSION, login_url, lang, prefix=prefix)
                 if not mreg_nick:
                     if callback and api.last_error:
