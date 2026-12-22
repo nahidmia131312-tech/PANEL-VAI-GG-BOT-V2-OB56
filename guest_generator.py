@@ -339,17 +339,19 @@ def _save_device_entry(uid_key: str, device_id: str, client_ip: str, dev_tuple: 
 NAME_MAX_LEN = 12  # in-game nickname length limit
 
 
-SUPERSCRIPT_DIGITS = str.maketrans("0123456789", "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079")
+# Superscript pool (digits + letters; "q" has no standard superscript form)
+SUPERSCRIPT_POOL = "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079" + "".join(
+    "\u1d43\u1d47\u1d9c\u1d48\u1d49\u1da0\u1d4d\u02b0\u2071\u02b2\u1d4f\u02e1\u1d50\u207f\u1d52\u1d56\u02b3\u02e2\u1d57\u1d58\u1d5b\u02b7\u02e3\u02b8\u1dbb".split()
+)
 
 
 def generate_random_name(prefix: str = "PANEL_VAI", suffix_len: int = 4, fancy: bool = False) -> str:
     """PANELVAI + random chars, always within the in-game nickname limit.
-    fancy=True gives PANELVAI + 4 superscript digits (e.g. PANELVAI³⁶⁶³)."""
+    fancy=True gives PANELVAI + 4 raised (superscript) letters/digits, e.g. PANELVAI\u1d43\u00b3\u1d47\u2076."""
     clean_pfx = re.sub(r"[^A-Za-z0-9]", "", prefix or "PANEL_VAI").upper() or "PANELVAI"
     clean_pfx = clean_pfx[: max(1, NAME_MAX_LEN - suffix_len)]
     if fancy:
-        digits = "".join(random.choices(string.digits, k=suffix_len))
-        return f"{clean_pfx}{digits.translate(SUPERSCRIPT_DIGITS)}"
+        return clean_pfx + "".join(random.choices(SUPERSCRIPT_POOL, k=suffix_len))
     chars = string.ascii_uppercase + string.digits
     suffix = "".join(random.choices(chars, k=suffix_len))
     return f"{clean_pfx}{suffix}"
