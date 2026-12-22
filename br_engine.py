@@ -4131,13 +4131,13 @@ async def run_account_worker(ad, label, group_id=None, clan_id=None):
             await asyncio.gather(*_bg_tasks, return_exceptions=True)
 
 
-SOLO_BOTS = os.environ.get('SOLO_BOTS', '1').strip().lower() not in ('0', 'false', 'no', 'off')
+SOLO_BOTS = os.environ.get('SOLO_BOTS', '0').strip().lower() in ('1', 'true', 'yes', 'on')  # default OFF: solo matches showed 0 real glory in game
 
 
 async def account_loop_guest(uid, password, region_override=None, clan_override=None, group_id=None):
-    # SOLO_BOTS=1 (default): every bot runs as its own 1-bot group, the same path
+    # SOLO_BOTS=1 (opt-in): every bot runs as its own 1-bot group, the same path
     # that plays matches continuously. A 4-bot squad waits for all 4 to be online and
-    # confirmed after every match and queues far slower. Set SOLO_BOTS=0 for old squad mode.
+    # confirmed after every match and queues far slower. Default is squad mode (SOLO_BOTS=0).
     if SOLO_BOTS and not USER_GAME_UID:
         group_id = f'{group_id or "default"}-solo-{uid}'
         set_group_expected_bots(group_id, 1)
