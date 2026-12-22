@@ -339,10 +339,17 @@ def _save_device_entry(uid_key: str, device_id: str, client_ip: str, dev_tuple: 
 NAME_MAX_LEN = 12  # in-game nickname length limit
 
 
-def generate_random_name(prefix: str = "PANEL_VAI", suffix_len: int = 4) -> str:
-    """PANELVAI + random chars, always within the in-game nickname limit."""
+SUPERSCRIPT_DIGITS = str.maketrans("0123456789", "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079")
+
+
+def generate_random_name(prefix: str = "PANEL_VAI", suffix_len: int = 4, fancy: bool = False) -> str:
+    """PANELVAI + random chars, always within the in-game nickname limit.
+    fancy=True gives PANELVAI + 4 superscript digits (e.g. PANELVAI³⁶⁶³)."""
     clean_pfx = re.sub(r"[^A-Za-z0-9]", "", prefix or "PANEL_VAI").upper() or "PANELVAI"
     clean_pfx = clean_pfx[: max(1, NAME_MAX_LEN - suffix_len)]
+    if fancy:
+        digits = "".join(random.choices(string.digits, k=suffix_len))
+        return f"{clean_pfx}{digits.translate(SUPERSCRIPT_DIGITS)}"
     chars = string.ascii_uppercase + string.digits
     suffix = "".join(random.choices(chars, k=suffix_len))
     return f"{clean_pfx}{suffix}"
@@ -861,7 +868,7 @@ class AccountGenerator:
         release_v, game_version, login_url, gop_url, app_version = fetch_version_config(eff_region, api.session)
         lang = registration_lang(eff_region)
 
-        for _attempt in range(2):
+        for _attempt in range(3):
             try:
                 password = custom_password or generate_password()
 
@@ -870,7 +877,7 @@ class AccountGenerator:
                     if callback and api.last_error:
                         callback(f"[WARN] {api.last_error}")
                     if "429" in api.last_error:
-                        break
+                        time.sleep(6.0)
                     continue
 
                 tok = api.grant_token(uid, password, gop_url, app_version, region=eff_region)
@@ -893,7 +900,7 @@ class AccountGenerator:
                     "gpu_version": dev_tuple[3],
                 }
 
-                nick = generate_random_name(prefix)
+                nick = generate_random_name(prefix, fancy=True)
                 mreg_nick = api.major_register(release_v, access_token, open_id, nick, Config.GAME_VERSION, login_url, lang, prefix=prefix)
                 if not mreg_nick:
                     if callback and api.last_error:
@@ -1149,6 +1156,21 @@ class AccountGenerator:
                         results.append(acc)
                 except Exception:
                     pass
+
+        # Top-up: if some accounts failed (e.g. Garena rate limit), keep filling the squad one by one.
+        _round = 0
+        while len(results) < count and _round < 4:
+            _round += 1
+            missing = count - len(results)
+            _emit(f"[TOP-UP] {len(results)}/{count} ready, generating {missing} more (round {_round}/4)...")
+            time.sleep(4.0 * _round)
+            for _ in range(missing):
+                acc = cls.create_one(region=region, prefix=prefix, active_mode=active_mode, callback=_emit)
+                if acc:
+                    results.append(acc)
+                    _emit(f"[OK] [Account {len(results)}/{count}] Created: {acc.get('name')} | UID: {acc.get('uid')} | Status: {acc.get('status')}")
+                else:
+                    time.sleep(3.0)
 
         _emit(f"Generated {len(results)}/{count} PANEL VAI accounts successfully.")
         return results
