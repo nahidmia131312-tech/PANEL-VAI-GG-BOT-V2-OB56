@@ -2363,8 +2363,13 @@ async def play_game(server_ip_port, thunder, sharma, udp_key, match_code, accoun
                 was_in_match = (ack_state == 'thunder_sharma_sent')
                 cname = MESSAGE_ID_TO_NAME.get(cmd, str(cmd))
                 if was_in_match:
-                    print_success(f'[MATCH #{match_index}] END cmd={cmd} ({cname}) at {int(now_pkt - t0)}s')
-                    completed = True
+                    if has_seen_game_sync:
+                        print_success(f'[MATCH #{match_index}] END cmd={cmd} ({cname}) at {int(now_pkt - t0)}s')
+                        completed = True
+                    else:
+                        # server cut us before any real game sync -> not a played match, do not count glory
+                        print_warning(f'[MATCH #{match_index}] Server dropped bot cmd={cmd} ({cname}) at {int(now_pkt - t0)}s, no game sync -> NOT counted')
+                        completed = False
                 else:
                     print_warning(f'[MATCH #{match_index}] Server closed before start cmd={cmd} ({cname})')
                     completed = False
@@ -2502,9 +2507,11 @@ async def play_game(server_ip_port, thunder, sharma, udp_key, match_code, accoun
                 no_sync_dead = (not has_seen_game_sync) and (now - t0 >= 90.0)
                 if reset_dead or udp_dead or game_dead or no_sync_dead:
                     reason = f'UDP closed {int(now - t0)}s' if reset_dead else (f'Game sync idle {int(now - t0)}s' if game_dead else (f'No game sync {int(now - t0)}s' if no_sync_dead else f'UDP silence {int(now - t0)}s'))
-                    if has_seen_game_sync or (now - t0 >= 90.0):
+                    if has_seen_game_sync:
                         print_success(f'[MATCH #{match_index}] Finished naturally ({reason})')
                         completed = True
+                    elif now - t0 >= 90.0:
+                        print_warning(f'[MATCH #{match_index}] Ended without game sync ({reason}) -> NOT counted')
                     else:
                         print_warning(f'[MATCH #{match_index}] Ended early without sync ({reason})')
                     break
