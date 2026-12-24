@@ -1,6 +1,13 @@
 # -*- coding: utf-8 -*-
 # ==============================================================================
-#  PANEL VAI GLORY BOT V2 PRO — Guest Account Generator
+#  OB56 ABIR GLORY BOT — Guest Account Generator
+#  Developer & Owner: Abir (Dev Abir)
+#
+#  [WARNING / সতর্কবার্তা]
+#  This software and source code are exclusively developed & owned by Dev Abir.
+#  Unauthorized copying, stealing, or rebranding under another name/credit
+#  is strictly prohibited. Strict legal & technical action will be taken
+#  against anyone caught stealing or misusing these files.
 # ==============================================================================
 
 import hmac
@@ -68,9 +75,9 @@ class Config:
         "US": "es", "SAC": "es", "LK": "en", "VN": "vi", "BR": "pt", "NA": "es"
     }
 
-    BRAND = "PANEL_VAI"
-    PASSWORD_PREFIX = "PANEL_VAI"
-    NICK_PREFIX = "PANEL_VAI"
+    BRAND = "ABIR"
+    PASSWORD_PREFIX = "ABIR"
+    NICK_PREFIX = "ABIR"
 
 
 def _make_httpx_client() -> httpx.Client:
@@ -336,25 +343,11 @@ def _save_device_entry(uid_key: str, device_id: str, client_ip: str, dev_tuple: 
             pass
 
 
-NAME_MAX_LEN = 12  # in-game nickname length limit
-
-
-# Superscript pool (digits + letters; "q" has no standard superscript form)
-SUPERSCRIPT_POOL = "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079" + "".join(
-    "\u1d43\u1d47\u1d9c\u1d48\u1d49\u1da0\u1d4d\u02b0\u2071\u02b2\u1d4f\u02e1\u1d50\u207f\u1d52\u1d56\u02b3\u02e2\u1d57\u1d58\u1d5b\u02b7\u02e3\u02b8\u1dbb".split()
-)
-
-
-def generate_random_name(prefix: str = "PANEL_VAI", suffix_len: int = 4, fancy: bool = False) -> str:
-    """PANELVAI + random chars, always within the in-game nickname limit.
-    fancy=True gives PANELVAI + 4 raised (superscript) letters/digits, e.g. PANELVAI\u1d43\u00b3\u1d47\u2076."""
-    clean_pfx = re.sub(r"[^A-Za-z0-9]", "", prefix or "PANEL_VAI").upper() or "PANELVAI"
-    clean_pfx = clean_pfx[: max(1, NAME_MAX_LEN - suffix_len)]
-    if fancy:
-        return clean_pfx + "".join(random.choices(SUPERSCRIPT_POOL, k=suffix_len))
+def generate_random_name(prefix: str = "ABIR") -> str:
+    clean_pfx = (prefix or "ABIR").strip().rstrip("_")
     chars = string.ascii_uppercase + string.digits
-    suffix = "".join(random.choices(chars, k=suffix_len))
-    return f"{clean_pfx}{suffix}"
+    suffix = "".join(random.choices(chars, k=5))
+    return f"{clean_pfx}_{suffix}"
 
 
 def generate_password() -> str:
@@ -644,15 +637,16 @@ class GarenaClient:
             time.sleep(0.3 * (att + 1))
         return None
 
-    def major_register(self, release_v: str, access_token: str, open_id: str, name: str, game_version: str, login_url: str, lang: str = "en", prefix: str = "PANEL_VAI") -> Optional[str]:
+    def major_register(self, release_v: str, access_token: str, open_id: str, name: str, game_version: str, login_url: str, lang: str = "en", prefix: str = "ABIR") -> Optional[str]:
         base = login_url.rstrip("/")
         url = f"{base}/MajorRegister"
         host_hdr = base.replace("https://", "").replace("http://", "").split("/")[0] or "loginbp.ppmainecoonghj.com"
         field14 = bytes(ord(c) ^ KEYSTREAM[i % 32] for i, c in enumerate(open_id))
+        tag = (prefix or "ABIR").strip().rstrip("_")
         candidates = [
             name,
-            generate_random_name(prefix, 4),
-            generate_random_name(prefix, 4),
+            f"{tag}{''.join(random.choices(string.ascii_uppercase + string.digits, k=5))}",
+            f"AB_{''.join(random.choices(string.ascii_uppercase + string.digits, k=5))}",
         ]
         for cand in candidates:
             fields = {
@@ -845,7 +839,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "PANEL_VAI",
+        prefix: str = "ABIR",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
@@ -870,7 +864,7 @@ class AccountGenerator:
         release_v, game_version, login_url, gop_url, app_version = fetch_version_config(eff_region, api.session)
         lang = registration_lang(eff_region)
 
-        for _attempt in range(3):
+        for _attempt in range(2):
             try:
                 password = custom_password or generate_password()
 
@@ -879,7 +873,7 @@ class AccountGenerator:
                     if callback and api.last_error:
                         callback(f"[WARN] {api.last_error}")
                     if "429" in api.last_error:
-                        time.sleep(6.0)
+                        break
                     continue
 
                 tok = api.grant_token(uid, password, gop_url, app_version, region=eff_region)
@@ -1120,7 +1114,7 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "PANEL_VAI",
+        prefix: str = "ABIR",
         active_mode: bool = True,
         callback=None,
     ) -> List[Dict[str, Any]]:
@@ -1133,10 +1127,10 @@ class AccountGenerator:
                     callback(msg)
 
         mode_label = "Active" if active_mode else "Non-Active"
-        _emit(f"[PANEL VAI] Initializing {mode_label} Guest Generation ({count} accounts, Region: {region})...")
+        _emit(f"[Dev Abir] Initializing {mode_label} Guest Generation ({count} accounts, Region: {region})...")
 
         def _worker(idx: int) -> Optional[Dict[str, Any]]:
-            _emit(f"[Account {idx}/{count}] Generating guest credentials ({prefix})...")
+            _emit(f"[Account {idx}/{count}] Generating guest credentials ({prefix}_)...")
             acc = cls.create_one(region=region, prefix=prefix, active_mode=active_mode, callback=_emit)
             if acc:
                 _emit(f"[OK] [Account {idx}/{count}] Created: {acc.get('name')} | UID: {acc.get('uid')} | Status: {acc.get('status')}")
@@ -1159,30 +1153,16 @@ class AccountGenerator:
                 except Exception:
                     pass
 
-        # Top-up: if some accounts failed (e.g. Garena rate limit), keep filling the squad one by one.
-        _round = 0
-        while len(results) < count and _round < 4:
-            _round += 1
-            missing = count - len(results)
-            _emit(f"[TOP-UP] {len(results)}/{count} ready, generating {missing} more (round {_round}/4)...")
-            time.sleep(4.0 * _round)
-            for _ in range(missing):
-                acc = cls.create_one(region=region, prefix=prefix, active_mode=active_mode, callback=_emit)
-                if acc:
-                    results.append(acc)
-                    _emit(f"[OK] [Account {len(results)}/{count}] Created: {acc.get('name')} | UID: {acc.get('uid')} | Status: {acc.get('status')}")
-                else:
-                    time.sleep(3.0)
-
-        _emit(f"Generated {len(results)}/{count} PANEL VAI accounts successfully.")
+        _emit(f"Generated {len(results)}/{count} ABIR accounts successfully.")
         return results
 
 
 if __name__ == "__main__":
     print("=" * 64)
-    print("  PANEL VAI GLORY BOT V2 PRO — GUEST ACCOUNT GENERATOR")
+    print("  OB56 ABIR GLORY BOT — GUEST ACCOUNT GENERATOR (Dev Abir)")
+    print("  [WARNING] Unauthorized stealing/rebranding is prohibited!")
     print("=" * 64)
-    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="PANEL_VAI", callback=lambda m: print(f"[*] {m}"))
+    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="ABIR", callback=lambda m: print(f"[*] {m}"))
     print(f"\nCompleted! Generated {len(res)} accounts.")
     for r in res:
         print(f"UID: {r['uid']} | Password: {r['password']} | Name: {r['name']}")
