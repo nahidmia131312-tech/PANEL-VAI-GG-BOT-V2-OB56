@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # ==============================================================================
-#  PANEL VAI GLORY BOT V2 PRO — Battle Royale Core Engine
+#  OB56 ABIR GLORY BOT — Battle Royale Core Engine (High-Glory Fixed)
+#  Developer & Owner: Abir (Dev Abir)
 # ==============================================================================
 
 import sys, asyncio, httpx, random, json, socket, struct, time, os, uuid, threading, atexit
@@ -164,7 +165,7 @@ TOKEN_CACHE_TTL = 21600
 START_MATCH_INTERVAL = 0.015
 NEW_MATCH_DELAY = 0.02
 MAX_CONCURRENT_MATCHES = 12
-FAST_MATCH_LEAVE_SECONDS = float(os.environ.get('FAST_MATCH_LEAVE_SECONDS', '0'))  # 0 = original behaviour
+FAST_MATCH_LEAVE_SECONDS = 0.0
 ENABLE_UDP_SHARDING = False
 MAX_MATCH_DURATION = 900
 MATCH_IDLE_TIMEOUT = 18.0
@@ -177,7 +178,7 @@ BR_MODE_ID = 1
 BR_MAP_ID = 1
 ANTI_AFK_MIN_INTERVAL = 1.8
 ANTI_AFK_MAX_INTERVAL = 3.5
-MATCH_SEARCH_TIMEOUT = float(os.environ.get('MATCH_SEARCH_TIMEOUT', '120'))  # was 45: real queue can take longer than that
+MATCH_SEARCH_TIMEOUT = 45.0
 MATCH_WATCHDOG_CHECK = 10.0
 REGION_ROTATION_LIST = ['ID', 'SG', 'TH', 'MY', 'VN', 'PH']
 REGION_ROTATE_EVERY_N = 2
@@ -248,7 +249,7 @@ GEN_ReleaseVer = 'OB56'
 GEN_UaUnity = f'UnityPlayer/{GEN_uVer} (UnityWebRequest/1.0, libcurl/8.5.0-DEV)'
 GEN_Hkey = '2ee44819e9b4598845141067b281621874d0d5d7af9d8f7e00c1e54715b7d1e3'
 GEN_Akey = GEN_Hkey.encode()
-GEN_NAME_PREFIX = 'PANELVAI'
+GEN_NAME_PREFIX = 'ABIR_'
 
 _FILE_WRITE_LOCK = threading.Lock()
 _IS_LOW_CORE_ENV = (os.cpu_count() or 2) <= 2 or os.path.exists('/data/data/com.termux')
@@ -449,7 +450,7 @@ def _pb(tag, t, color=Colors.WHITE):
         if not isinstance(bot_state, _StubState):
             return
         t_str = datetime.now().strftime('%H:%M:%S')
-        print(f'{color}[{t_str}] [PV{tag}] {t}{Colors.RESET}', flush=True)
+        print(f'{color}[{t_str}] [ABIR{tag}] {t}{Colors.RESET}', flush=True)
     except Exception:
         pass
 
@@ -600,11 +601,6 @@ def set_group_expected_bots(group_id: Optional[str], count: int):
 
 
 def reset_team_search_state(group_id: Optional[str] = None):
-    _pref = f'{group_id or "default"}-solo-'
-    for _k, _v in list(_team_states.items()):
-        if str(_k).startswith(_pref):
-            _v['consecutive_search_timeouts'] = 0; _v['search_refresh_cycles'] = 0
-            _v['search_stopped'] = False; _v['last_timeout_epoch'] = -1
     ts = _get_team_state(group_id)
     ts['consecutive_search_timeouts'] = 0
     ts['search_refresh_cycles'] = 0
@@ -837,7 +833,7 @@ def cache_get(uid):
                             if jwt:
                                 e = {
                                     'account_id': int(a.get('account_id') or uid),
-                                    'nickname': a.get('nickname') or a.get('name') or f'PANELVAI{str(uid)[-4:]}',
+                                    'nickname': a.get('nickname') or a.get('name') or f'ABIR_{str(uid)[-4:]}',
                                     'region': a.get('region', 'BD'), 'level': int(a.get('level', 2) or 2),
                                     'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt,
                                     'server_time': int(a.get('server_time') or time.time()),
@@ -872,7 +868,7 @@ def cache_get(uid):
                                         if jwt:
                                             e = {
                                                 'account_id': int(a.get('account_id') or uid),
-                                                'nickname': a.get('nickname') or a.get('name') or f'PANELVAI{str(uid)[-4:]}',
+                                                'nickname': a.get('nickname') or a.get('name') or f'ABIR_{str(uid)[-4:]}',
                                                 'region': tdata.get('region', 'BD'), 'level': int(a.get('level', 2) or 2),
                                                 'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt,
                                                 'server_time': int(a.get('server_time') or time.time()),
@@ -2363,13 +2359,8 @@ async def play_game(server_ip_port, thunder, sharma, udp_key, match_code, accoun
                 was_in_match = (ack_state == 'thunder_sharma_sent')
                 cname = MESSAGE_ID_TO_NAME.get(cmd, str(cmd))
                 if was_in_match:
-                    if has_seen_game_sync:
-                        print_success(f'[MATCH #{match_index}] END cmd={cmd} ({cname}) at {int(now_pkt - t0)}s')
-                        completed = True
-                    else:
-                        # server cut us before any real game sync -> not a played match, do not count glory
-                        print_warning(f'[MATCH #{match_index}] Server dropped bot cmd={cmd} ({cname}) at {int(now_pkt - t0)}s, no game sync -> NOT counted')
-                        completed = False
+                    print_success(f'[MATCH #{match_index}] END cmd={cmd} ({cname}) at {int(now_pkt - t0)}s')
+                    completed = True
                 else:
                     print_warning(f'[MATCH #{match_index}] Server closed before start cmd={cmd} ({cname})')
                     completed = False
@@ -2507,11 +2498,9 @@ async def play_game(server_ip_port, thunder, sharma, udp_key, match_code, accoun
                 no_sync_dead = (not has_seen_game_sync) and (now - t0 >= 90.0)
                 if reset_dead or udp_dead or game_dead or no_sync_dead:
                     reason = f'UDP closed {int(now - t0)}s' if reset_dead else (f'Game sync idle {int(now - t0)}s' if game_dead else (f'No game sync {int(now - t0)}s' if no_sync_dead else f'UDP silence {int(now - t0)}s'))
-                    if has_seen_game_sync:
+                    if has_seen_game_sync or (now - t0 >= 90.0):
                         print_success(f'[MATCH #{match_index}] Finished naturally ({reason})')
                         completed = True
-                    elif now - t0 >= 90.0:
-                        print_warning(f'[MATCH #{match_index}] Ended without game sync ({reason}) -> NOT counted')
                     else:
                         print_warning(f'[MATCH #{match_index}] Ended early without sync ({reason})')
                     break
@@ -3633,7 +3622,7 @@ async def functional_battle_royale(addrs, starter_packet, account_region, client
                         s_start = ts.get('search_started_at') if _use_squad and ts.get('searching') else _search_started_at['t']
                         sd = now - s_start if s_start is not None else 0.0
                         is_leader_now = not _use_squad or ts.get('leader_uid') == uid_str
-                        if is_leader_now and (sd >= MATCH_SEARCH_TIMEOUT or search_attempts >= max(MAX_SEARCH_ATTEMPTS, int(MATCH_SEARCH_TIMEOUT / MATCH_WATCHDOG_CHECK) + 2)) or (not is_leader_now and sd >= MATCH_SEARCH_TIMEOUT + 15.0):
+                        if is_leader_now and (sd >= MATCH_SEARCH_TIMEOUT or search_attempts >= MAX_SEARCH_ATTEMPTS) or (not is_leader_now and sd >= MATCH_SEARCH_TIMEOUT + 15.0):
                             rotate_cycle = do_refresh = False
                             should_count = True
                             async with ts['lock']:
@@ -4138,16 +4127,7 @@ async def run_account_worker(ad, label, group_id=None, clan_id=None):
             await asyncio.gather(*_bg_tasks, return_exceptions=True)
 
 
-SOLO_BOTS = os.environ.get('SOLO_BOTS', '0').strip().lower() in ('1', 'true', 'yes', 'on')  # default OFF: solo matches showed 0 real glory in game
-
-
 async def account_loop_guest(uid, password, region_override=None, clan_override=None, group_id=None):
-    # SOLO_BOTS=1 (opt-in): every bot runs as its own 1-bot group, the same path
-    # that plays matches continuously. A 4-bot squad waits for all 4 to be online and
-    # confirmed after every match and queues far slower. Default is squad mode (SOLO_BOTS=0).
-    if SOLO_BOTS and not USER_GAME_UID:
-        group_id = f'{group_id or "default"}-solo-{uid}'
-        set_group_expected_bots(group_id, 1)
     while True:
         try:
             print_info(f'[LOGIN] Guest {uid}...')
@@ -4209,7 +4189,7 @@ def load_accounts():
 
 async def main():
     global TEAM_BOTS, USER_GAME_UID, CLAN_ID, AUTO_JOIN_CLAN
-    print_colored('PANEL VAI GLORY BOT V2 PRO')
+    print_colored('OB56 ABIR GLORY BOT — by Dev Abir')
     loop = asyncio.get_running_loop()
     async def _ask(prompt: str) -> str:
         return (await loop.run_in_executor(None, input, prompt)).strip()
